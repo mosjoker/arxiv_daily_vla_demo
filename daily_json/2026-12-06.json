@@ -1,0 +1,307 @@
+[
+    {
+        "title": "StereoViT: Stereo Vision Transformer for Robust Robot Manipulation",
+        "summary": "Stereo cameras give robots metric geometry from passive, cheap sensors, and stereo input has been shown to improve manipulation policies over monocular RGB. Yet unlike monocular vision, stereo lacks a widely adopted feature backbone for robot learning: leading stereo models rely on cost volumes, feature warping, and iterative refinement, so their geometry emerges over many refinement steps, leaving intermediate features less suited for direct reuse. Inspired by recent evidence that these inductive biases are not strictly necessary for accuracy, we present StereoViT, a streamlined stereo vision transformer that provides both accurate disparity and transferable stereo features for robotic manipulation. StereoViT first uses a depth-pretrained ViT to encode each view, and then a transformer decoder to relate the stereo pair with attention, predicting disparity in a single feed-forward pass. With one checkpoint, StereoViT ranks first on KITTI 2012 and 2015 (all metrics), ETH3D (BP-0.5), Middlebury (BP-4), and Spring (all metrics) and is 1.5-4.8% faster than most competing methods. Its depth yields the highest grasp success among stereo methods, while its frozen stereo features match the strongest diffusion policy baselines in clean scenes and achieve much higher success rates under domain randomization on the RoboTwin 2.0 benchmark. Real-world experiments further confirm these gains in unseen scenes. Project Page: https://kristen-z.github.io/projects/stereovit",
+        "url": "http://arxiv.org/abs/2612.07985v1",
+        "published_date": "2026-12-04T18:59:58+00:00",
+        "updated_date": "2026-12-04T18:59:58+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Dingxi Zhang",
+            "Alexey Gavryushin",
+            "Bernt Schiele",
+            "Marc Pollefeys",
+            "Haofei Xu"
+        ]
+    },
+    {
+        "title": "Predicting Final Model Behavior with Function Coordinates is Feasible",
+        "summary": "Forecasting a model's final performance from partial training trajectories can reduce the cost of large-scale pretraining. Existing approaches typically predict aggregate metrics such as accuracy or loss, but these metrics provide an incomplete picture of how a model will behave on individual examples. We introduce the problem of function-space endpoint forecasting: estimating a model's final predictive behavior from its partial training trajectory. We represent models through function coordinates, the predicted class distributions over a fixed evaluation set, and use a simple non-parametric estimator from analog forecasting that transfers changes in function space from similar completed runs to forecast the endpoint of an unseen run. We study 1,061 CLIP vision-encoder pretraining runs comprising over 15,500 checkpoints across 13 Vision Transformer configurations and three pretraining datasets. We find that observing as little as 20% of a new run enables strong estimates of its final predictions, both for runs sharing an architecture with previously completed models and for larger architectures forecast from smaller ones. In the matched-architecture setting, the estimator achieves approximately 0.5-0.7 nats of KL divergence from the final distributions, compared with 1.8-2.1 nats for the latest observed checkpoint. These estimates also predict aggregate and per-class accuracy competitively with direct learning-curve extrapolation, while supporting finer-grained predictions of individual class decisions and confusion matrices. Our results establish that a model's final predictive behavior can be forecast early in training, extending performance forecasting from aggregate metrics to individual examples. https://github.com/gstoica27/PredictingModelBehavior.",
+        "url": "http://arxiv.org/abs/2612.07984v1",
+        "published_date": "2026-12-04T18:59:56+00:00",
+        "updated_date": "2026-12-04T18:59:56+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.CV"
+        ],
+        "authors": [
+            "George Stoica",
+            "Yashas Samaga",
+            "Ali Farhadi",
+            "Ranjay Krishna",
+            "Judy Hoffman"
+        ]
+    },
+    {
+        "title": "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction",
+        "summary": "Single-image amodal scene reconstruction requires complete object shapes that remain faithful to the observation and compatible with their surroundings. Independently generated shapes can exhibit geometric incompatibilities that pose and scale alignment alone cannot resolve, while monocular estimates can misrepresent the relative structure of partially occluded objects. We introduce ReGIC, a training-free framework that combines complementary priors from pretrained 3D object generation and monocular geometry estimation models. Reciprocal Geometry Guidance (RGG) uses object-relative depth to optimize the image features of a frozen scene refiner, and the refined geometry guides object regeneration in its scene context. Token Routing for Image-Layer Coupling (TRIC) reduces geometric disagreement across same-view images with different occlusion configurations. It routes corresponding tokens within a frozen encoder according to surface persistence, followed by one scalar alignment per image. Homography-based Rectification with adaptive framing aligns scene crops with the pixel-aligned generator's object-centered camera and accommodates observed geometry within its generation volume. On 80 3D-FRONT scenes, ReGIC improves geometric accuracy and achieves 97.31% source-view IoU and 84.48% stability. Across three AI-generated scenes and two captured SPIn-NeRF scenes, ReGIC also achieves the highest mean source-view IoU and physical stability among the seven methods evaluated on each set.",
+        "url": "http://arxiv.org/abs/2612.07983v1",
+        "published_date": "2026-12-04T18:59:52+00:00",
+        "updated_date": "2026-12-04T18:59:52+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.GR"
+        ],
+        "authors": [
+            "Jaehyeok Kim",
+            "Dan Xu"
+        ]
+    },
+    {
+        "title": "PIVOT: A Unified Agentic Framework for Streaming Long-Video Understanding",
+        "summary": "Streaming long-video understanding is a realistic setting for always-on video assistants, where visual input arrives continuously and users may ask questions at arbitrary times. We study streaming long-video question understanding (QA) under a unified temporal formulation in which multiple questions are revealed over time and may concern the past, present, or future relative to their query times. The model receives no task-type labels and must operate under strict sequential access and bounded shared memory, deciding whether each active question is already answerable or should remain open for future evidence. To evaluate this formulation, we propose Ref2Stream (Reference-to-Stream), a general benchmark-conversion protocol that turns temporally grounded offline video QA benchmarks into streaming QA benchmarks. Instantiated on LVBench, Ref2Stream yields LVBench-Ref2Stream, which mixes past, present, and future questions under strict sequential access and evaluates both answer accuracy and answer latency. Existing streaming video methods typically improve efficiency or response timing through predefined compression, retrieval, or response policies, while offline video agents perform adaptive evidence gathering but assume access to the full video and target question. We introduce PIVOT (Planning over Incremental Video Observations for Timely Answering), a unified agentic framework that incrementally updates bounded memory from the observed stream and uses a planner-controlled action loop to retrieve relevant memory, analyze current evidence, reflect on candidate answers, and decide whether to answer or defer. Our work suggests that agentic reasoning is a promising direction for building streaming long-video systems that can adaptively gather evidence and answer only when sufficient information has been observed. We release our code and benchmark at: https://github.com/AlfredLyu/PIVOT.",
+        "url": "http://arxiv.org/abs/2612.07981v1",
+        "published_date": "2026-12-04T18:59:46+00:00",
+        "updated_date": "2026-12-04T18:59:46+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Qiushi Lyu",
+            "Qianlan Yang",
+            "Ziqi Pang",
+            "Dongxu Li",
+            "Wentao Wu",
+            "Aleksei Timofeev",
+            "Zhe Gan",
+            "Yu-Xiong Wang",
+            "Liang-Yan Gui"
+        ]
+    },
+    {
+        "title": "Re-Aim: Correcting Trajectory Drift in Frozen Video World Models",
+        "summary": "Camera-controlled video world models enable long-horizon scene exploration, yet their realized camera trajectories can drift substantially from the commanded ones. Standard trajectory alignment can obscure this drift, masking 75 to 95 percent of the position error across six released models. We introduce Re-Aim, a training-free, plug-and-play closed-loop controller that corrects camera drift in frozen world models. After each generated chunk, Re-Aim estimates the realized camera pose from generated frames and re-aims subsequent commands towards the planned trajectory. An online motion-response gain further compensates for generators that move farther than commanded. Evaluated with an independent pose estimator and recorded reference views, Re-Aim reduces position error across all eight tested models, by factors of 3 to 18 on five of them, while generally improving viewpoint agreement. These results establish closed-loop camera feedback as an effective and broadly applicable approach to improving controllability in video world models.",
+        "url": "http://arxiv.org/abs/2612.07976v1",
+        "published_date": "2026-12-04T18:59:07+00:00",
+        "updated_date": "2026-12-04T18:59:07+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Alican Karaomer",
+            "Yordanka Velikova",
+            "Liming Kuang",
+            "Luca Collorone",
+            "Sarah Parisot",
+            "Mert Kiray",
+            "Weihang Li",
+            "HyunJun Jung",
+            "Benjamin Busam"
+        ]
+    },
+    {
+        "title": "To Keep or to Drop? Quality-Conditional Set Intervention for Multimodal Generation",
+        "summary": "An available source can degrade a multimodal generator rather than help it, yet prior work mostly treats reliability via soft weighting or input scoring rather than a counterfactual question: does physically deleting that source improve the synthesized target? We introduce Quality-Conditional Set Intervention (QCSI), defining source reliability as the signed fidelity gain of physical deletion and regeneration paired with an absolute feasibility certificate, tested via four falsifiable contracts. Combining unary statistics with target-space relational disagreement, QCSI scores every nonempty subset, regenerates from the certified beneficial subset minimizing the upper loss bound under simultaneous Bonferroni feasibility bounds, falls back to certified keep-all when no drop is beneficial, or abstains when no subset qualifies. On BraTS MRI (480 patients), label-informed deletion confirms $+0.0350$ SSIM headroom, while relational and unary evidence complement each other across spatial versus intensity corruptions. On CodeBrain (420 patients), bias-field deletion lowers SSIM whereas noise deletion raises SSIM while harming high-frequency and lesion-boundary fidelity, decoupling utility from corruption labels. On 90 locked patients, QCSI cuts action regret by 73\\% over keep-all and 51\\% over matched soft attenuation, and abstains under negative transfer on cloudy SEN12MS-CR SAR--optical data. Code: https://github.com/exsinger-hub/QCSI",
+        "url": "http://arxiv.org/abs/2612.07968v1",
+        "published_date": "2026-12-04T18:56:09+00:00",
+        "updated_date": "2026-12-04T18:56:09+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Feng Yuan",
+            "Dingdu Hu",
+            "Xi Xuan",
+            "Menglei Hua",
+            "Lanfeng Wang",
+            "Haoyue Li",
+            "Guoping Luo",
+            "Yuehua Ye",
+            "Xin Gao"
+        ]
+    },
+    {
+        "title": "A Simple World Action Model",
+        "summary": "World action models (WAMs) use visual world modeling to guide action prediction from current observations. In the setting of next-action-chunk prediction on tasks seen during training, existing WAMs often use downstream visual fine-tuning, future imagination, and iterative action denoising to turn pretrained vision models into robot policies. But are these mechanisms necessary? We show that good pretrained visual features suffice. We introduce FAR (feature-to-action regression), a simple and fast WAM recipe that regresses actions directly from frozen visual features using only an $L_1$ loss. It generates action chunks in one forward pass without future imagination and keeps the vision backbones fixed during training. We implement FAR with seven pretrained visual encoders and evaluate it on LIBERO, RoboTwin 2.0, and real-world conveyor grasping tasks. Our best configurations achieve 98.50% success on LIBERO and 93.00% on RoboTwin 2.0, comparable to leading WAMs. On real-world conveyor grasping tasks, FAR achieves 60% success at 6.0 cm/s, compared with 0% for FastWAM and $π_{0.5}$. Thanks to FAR's algorithmic simplicity and hardware acceleration, our fastest configurations achieve median H100 latencies of 5.70 ms on LIBERO and 5.72 ms on RoboTwin 2.0 (I/O excluded). To our knowledge, in this setting, FAR is one of the simplest and fastest (when hardware accelerated) WAM recipes to date, with highly competitive performance. Project page: https://haodong2000.github.io/FAR/",
+        "url": "http://arxiv.org/abs/2612.07966v1",
+        "published_date": "2026-12-04T18:55:57+00:00",
+        "updated_date": "2026-12-04T18:55:57+00:00",
+        "categories": [
+            "cs.RO",
+            "cs.CV"
+        ],
+        "authors": [
+            "Haodong Li",
+            "Shaoteng Liu",
+            "Wei Huang",
+            "Tianyu Wang",
+            "Chongjian Ge",
+            "Shuai Yang",
+            "Chenzhi Liu",
+            "Zanyi Wang",
+            "Xi Chen",
+            "Xiaojuan Qi",
+            "Yukang Chen",
+            "Zhe Lin",
+            "Manmohan Chandraker"
+        ]
+    },
+    {
+        "title": "CutTex: Sharp Heat Kernel Textures via Learnable Cuts and Heights",
+        "summary": "Heat Kernel Textures (HKTex) represents mesh appearance directly on the surface using learnable anisotropic heat kernels, avoiding UV seams and parameterization distortion. However, their approximately elliptical footprints and gradually decaying responses leak color across sharp boundaries, resulting in blur and artifacts. HKTex uses signed color residuals to compensate for this leakage, but doing so can trigger chains of compensatory updates among overlapping kernels, propagating errors into surrounding regions; clamping out-of-range RGB values further blocks gradients. We introduce CutTex, which learns a cut line for each kernel to cut away unwanted color influence and capture sharp transitions in text, barcodes, and high-contrast graphics. Instead of signed color residuals, CutTex blends directly learned RGB colors in [0,1]. To retain flexible control over this blend, we introduce learnable virtual heights: higher kernels suppress lower kernels' color contributions, providing layer-like control without changing geometry. We adapt HKTex's optimization to the augmented kernels and store cut parameters only for kernels that use them, limiting storage overhead. Experiments demonstrate improved reconstruction quality on both objects with sharp texture boundaries and general textured objects. Our code is publicly available at https://github.com/lhyfst/CutTex.",
+        "url": "http://arxiv.org/abs/2612.07945v1",
+        "published_date": "2026-12-04T18:41:29+00:00",
+        "updated_date": "2026-12-04T18:41:29+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.GR"
+        ],
+        "authors": [
+            "Heyuan Li",
+            "Xiaoning Huang",
+            "Shujian Yu",
+            "Fan Yang",
+            "Xiao Cao",
+            "Haolin Liu",
+            "Chunchao Guo",
+            "Yuda Qiu",
+            "Xiaoguang Han"
+        ]
+    },
+    {
+        "title": "Denoising Predictive Coding: End-to-End Generative World Models",
+        "summary": "World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world models predict in pixels or in reconstruction-oriented VAE features fixed before the dynamics are learned. To address this, we propose Denoising Predictive Coding (DPC), which turns a video generative model into a Joint-Embedding Predictive Architecture (JEPA): its high-level representation is learned end to end by predictive coding with the denoising loss itself, the error in denoising future latents from past ones. On real-world driving and navigation, DPC improves over a frozen representation and deterministic prediction. DPC-WAM, our World-Action Model trained from scratch on 4,500 hours of robot data, is comparable to recent vision-language-action and world-action models with far fewer parameters.",
+        "url": "http://arxiv.org/abs/2612.07941v1",
+        "published_date": "2026-12-04T18:41:07+00:00",
+        "updated_date": "2026-12-04T18:41:07+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.RO"
+        ],
+        "authors": [
+            "Dongwon Kim",
+            "Yeho Gwon",
+            "Gawon Seo",
+            "Ying Wang",
+            "Gaoyue Zhou",
+            "Jeany Son",
+            "Suha Kwak"
+        ]
+    },
+    {
+        "title": "An Ontology-Guided Chest CT Foundation Model with Large-Scale Radiology Report Supervision",
+        "summary": "Routine radiology reports offer abundant supervision for medical foundation models (FMs). However, free-text reports vary in wording and structure, while alignment between images and full reports leaves finer clinical detail implicit. We propose a compositional clinical ontology that organizes varied report descriptions into structured clinical knowledge at multiple levels of granularity. The ontology defines shared clinical categories that provide consistent targets for vision-language pretraining. We introduce an ontology agent that constructs this ontology from bottom-up report observations and top-down clinical knowledge and guidelines. Report observations establish the range of clinical properties covered by the reports, while clinical knowledge guides their definitions and category boundaries. The ontology then guides joint alignment of image features with reports, anatomy, findings and attributes to learn a unified image representation. We present a chest CT FM pretrained on about 250K CT images with supervision from 1.7M findings, 1.8M attributes and 12.7M anatomical structures. We evaluate the model on three in-house benchmarks comprising about 41K CT images from lung cancer screening and diagnostic cohorts at multiple institutions, with radiologist annotations and report-derived labels. Our model substantially outperforms existing CT FMs in finding detection and clinical characterization. It also leads the public CT-RATE benchmark under frozen-encoder probing. These results highlight the value of principled ontology design for learning from routine reports and its potential to build medical FMs at scale.",
+        "url": "http://arxiv.org/abs/2612.07933v1",
+        "published_date": "2026-12-04T18:34:30+00:00",
+        "updated_date": "2026-12-04T18:34:30+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Han Liu",
+            "Bogdan Georgescu",
+            "Pranjal Sahu",
+            "Michael Baumgartner",
+            "Ramona Muecke",
+            "Ankith Guruprasad",
+            "Eli Gibson",
+            "Ingo Schmuecking",
+            "Sasa Grbic",
+            "Dorin Comaniciu"
+        ]
+    },
+    {
+        "title": "FruitPoseFormer: Multi-Instance Fruit Pose Estimation with Support-Conditioned Spatial Readout",
+        "summary": "Robotic fruit harvesting requires accurate fruit pose estimation to support target selection and detachment. Existing detector-based approaches rely on predefined fruit regions, while general-purpose multi-instance pose estimators are not tailored to fruit geometry. This paper presents FruitPoseFormer, a detector-free framework for jointly detecting fruit instances and estimating their keypoints directly from RGB images. Geometry-aware instance queries predict fruit regions that guide a support conditioned spatial keypoint estimation module. Keypoint coordinates are decoded from spatial probability distributions, while a distribution-informed pose-quality module improves pose selection without modifying the predicted coordinates. Evaluated on strawberry, apple, and tomato datasets against five multi-instance pose estimation baselines, FruitPoseFormer achieves F1 scores of 94.42%, 82.35%, and 88.22%, respectively, outperforming the strongest baselines by 0.56, 14.66, and 19.61 percentage points. Distribution-informed scoring further improves F1 by up to 8.42 percentage points over native objectness. These results demonstrate the effectiveness of integrating instance detection, spatial keypoint estimation, and pose-quality assessment for multi-instance fruit pose estimation.",
+        "url": "http://arxiv.org/abs/2612.07931v1",
+        "published_date": "2026-12-04T18:32:41+00:00",
+        "updated_date": "2026-12-04T18:32:41+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Al Bashir",
+            "Razia Sultana Rimi",
+            "Partho Ghose",
+            "Robert G. Hardin",
+            "Joshua Peeples",
+            "Azlan Zahid"
+        ]
+    },
+    {
+        "title": "Spectral-Aware Multi-Object Tracking in Harsh Aerial Perception Domains",
+        "summary": "Perception in harsh robotics domains, including low-altitude aerial, underwater, and space, relies increasingly on multi-band sensors, yet the spectral signal is routinely discarded at the tracking stage. We argue this is a missed opportunity: material-dependent reflectance differences that are invisible in RGB imagery persist even when targets subtend only 10--20 pixels, making them the most reliable identity cue available in these regimes. We present SAT, a training-free tracker that injects an 8-band spectral descriptor directly into the data-association cost, with zero learned parameters in the spectral pathway. On the Multispectral Multi-Object Tracking (MMOT) benchmark (8 bands, 395-950nm), SAT achieves Higher Order Tracking Accuracy (HOTA) 55.8 online (+2.2 over BoT-SORT) and 56.5 offline (+2.9), outperforming every training-time modification we tested. A formal analysis derives a O(1/\\sqrt{N}) bound on the spectral sampling noise that predicts a sharp sensitivity cliff, and a descriptor sweep reveals that even an 8-D per-band mean captures the full spectral gain, suggesting a fundamental information limit when targets are small relative to sensor resolution.",
+        "url": "http://arxiv.org/abs/2612.07930v1",
+        "published_date": "2026-12-04T18:32:26+00:00",
+        "updated_date": "2026-12-04T18:32:26+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.RO"
+        ],
+        "authors": [
+            "Leandro Di Bella",
+            "Joseph Mimassi",
+            "Leon Denis",
+            "Adrian Munteanu"
+        ]
+    },
+    {
+        "title": "BioGait: Biomechanically Informed Spatiotemporal Representation for Parkinsonian Gait Assessment",
+        "summary": "Automated Parkinsonian gait scoring must accommodate differences in patient populations and recording conditions to support assessment across institutions. Pretrained motion encoders provide reusable representations, while biomechanical measurements explicitly describe gait properties relevant to severity assessment. We propose BioGait, which uses these measurements to guide the adaptation of pretrained motion features for Unified Parkinson's Disease Rating Scale (UPDRS) gait-score prediction. BioGait extracts 13 time-varying measurements of pelvis, foot, arm, and postural motion from reconstructed body sequences. These measurements generate feature-wise scales and offsets for residual adaptation, with alignment matched to each encoder's output. Encoder parameters remain fixed while the adaptation modules and classifier are trained. We evaluate BioGait retrospectively across four independently collected institutional cohorts and seven encoders under within-cohort, single-source transfer, and leave-one-cohort-out protocols. Averaged across encoders and protocols, BioGait improves three- and four-class macro-F1 by 8.02 and 6.51 percentage points over matched baselines. The largest gains occur in single-source transfer, where all seven encoders improve and the mean gains reach 14.28 and 11.62 points, respectively. An adapter-only control with POTR further supports the contribution of gait conditioning beyond residual adaptation alone. These findings support explicit biomechanical measurements as conditioning inputs for transferring pretrained motion representations to clinical gait scoring.",
+        "url": "http://arxiv.org/abs/2612.07929v1",
+        "published_date": "2026-12-04T18:32:25+00:00",
+        "updated_date": "2026-12-04T18:32:25+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.LG"
+        ],
+        "authors": [
+            "Jinrui Fang",
+            "Mingke Tian",
+            "Zijie Liu",
+            "Zihao Zhu",
+            "Zhiwen Fan",
+            "Ying Ding",
+            "Song Wang",
+            "Gengwei Zhang",
+            "Tianlong Chen"
+        ]
+    },
+    {
+        "title": "Tracking-by-text: Supplementing Appearance-based Object Trackers with Textual Memory",
+        "summary": "Tracking objects in egocentric video provides rich information for downstream tasks like studying human behavior and training autonomous agents, however, the setting proves difficult for current appearance-based trackers. Existing methods focus on maintaining rich, high-dimensional short term memory to track appearance and spatial continuity. As such these methods underperform when scenes rapidly change in the face of sudden camera motion, motion blur, or occlusion. In this paper, we introduce a simple pipeline for object tracking that builds cheap, long-term memory by way of language that we name Tracking-by-text. By supplementing the appearance signals from base trackers with textual memory, we improve the ability to recover object tracks lost in complex egocentric scenes. Our pipeline is training-free, building on base trackers and acting only when they lose track. We show that this joint tracking improves performance by nearly 7 points in tracking success.",
+        "url": "http://arxiv.org/abs/2612.07918v1",
+        "published_date": "2026-12-04T18:20:17+00:00",
+        "updated_date": "2026-12-04T18:20:17+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Aarush Umap",
+            "Bharath Hariharan"
+        ]
+    },
+    {
+        "title": "SDFer: A Feed Forward Signed Distance Function Model",
+        "summary": "Recovering accurate 3D geometry in real-time is essential for scene understanding in computer vision and robotics. A Signed Distance Function (SDF) represents a surface implicitly by mapping each point in space to its distance to the nearest surface. Existing methods to construct an SDF are either optimization-based, requiring minutes per surface to converge to an accurate representation, or single-image feed-forward models that generate point clouds, NeRFs, or meshes, which must be post-processed into an SDF. This paper presents SDFer, a feed-forward model which takes one RGB image of an object and returns a continuous Truncated SDF (TSDF) in less than a second. Rather than relying on a rendering loss, SDFer is supervised directly in 3D. It regresses the truncated ground-truth signed distance, regularized by an Eikonal term that keeps the field's gradient at unit norm near the surface and a normal term that aligns this gradient with the ground-truth surface normal. To ensure the model is fast, SDFer uses a single vision encoder and transformer to generate a latent triplane and an MLP to project a bilinear interpolation of the triplane into a TSDF value. Experiments illustrate that SDFer is more accurate than existing single-image feed-forward models, and both faster and more accurate than per-scene optimization methods given a single view.",
+        "url": "http://arxiv.org/abs/2612.07916v1",
+        "published_date": "2026-12-04T18:19:12+00:00",
+        "updated_date": "2026-12-04T18:19:12+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Vikram Anantha",
+            "Seth Isaacson",
+            "Ram Vasudevan"
+        ]
+    },
+    {
+        "title": "Hit or Miss? Synthetic In-Context Demonstrations for Spatial Reasoning in Vision-Language Models",
+        "summary": "Vision-language models (VLMs) recognize objects well but remain unreliable at spatial reasoning, and whether synthetic exemplars improve reasoning on real images remains unclear. We introduce SCoRE (Spatial Consensus-based Rationale Extraction), a training-free framework that transforms synthetic tasks into worked examples by selecting the best-grounded rationale from $K$ VLM-generated trajectories following spatial grounding, spatial projection, and deduction, using ground-truth agreement or majority consensus. Across four 4-7B VLMs on EmbSpatial-Bench and SpatialMQA, the best configuration achieves the highest accuracy in seven of eight model-benchmark pairs, with a 13.1-point gain for the weakest zero-shot model, although improvements elsewhere remain within statistical uncertainty and require calibration. Beyond accuracy, SCoRE improves answer stability, recovers otherwise unusable responses, and reduces answer-letter bias. Ablations show that a single demonstration, a small sampling budget, label-free consensus, and even the simplest synthetic source can suffice, suggesting that demonstration structure matters more than content. We will open source the code and datasets at: https://github.com/lavi-unibg/synthetic-in-context-learning.",
+        "url": "http://arxiv.org/abs/2612.07901v1",
+        "published_date": "2026-12-04T18:07:22+00:00",
+        "updated_date": "2026-12-04T18:07:22+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Davide Fiorentini",
+            "Saptarshi Neil Sinha",
+            "Subhankar Roy"
+        ]
+    }
+]
