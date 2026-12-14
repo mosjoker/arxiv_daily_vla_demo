@@ -1,0 +1,260 @@
+[
+    {
+        "title": "ArcheOne-3D: Grounding Any 3D Object in the Wild",
+        "summary": "Multimodal large language models (MLLMs) have established a general-purpose interface for visual-language understanding, enabling strong performance across various vision tasks. However, most existing MLLMs remain fundamentally 2D-centric. These paradigms are insufficient for spatial intelligence systems that must interact with the physical world, where instructions should relate to objects in 3D. We present ArcheOne-3D, a 3D-native MLLM that extends the MLLM paradigm from 2D image-language understanding to instruction-guided 3D object grounding. Given an image and a natural-language instruction, ArcheOne-3D identifies the objects referred to by the instruction and directly outputs structured 3D bounding boxes. Moreover, it can interpret depth input to further enhance spatial perception. To support this capability, we introduce four natural language instruction-based 3D grounding tasks alongside conventional tasks using labels and 2D prompts, covering semantic reasoning and spatial understanding. We build a large-scale dataset spanning these tasks, containing 858K images and depth maps, 4.69M 3D boxes, and 8.50M instruction-response pairs, with an average of 5.47 boxes per image. Extensive experiments across seven instruction types and four grounding benchmarks show that ArcheOne-3D outperforms specialist monocular 3D grounding models and spatial understanding models, demonstrating strong instruction understanding and spatial localization capabilities. Notably, VLA models built on ArcheOne-3D improve the success rate on RoboTwin2.0 by 4.2%, highlighting its potential for downstream task transformation. The code is available at https://github.com/ArcheOne-AI/ArcheOne-3D.",
+        "url": "http://arxiv.org/abs/2612.19038v1",
+        "published_date": "2026-12-11T18:59:59+00:00",
+        "updated_date": "2026-12-11T18:59:59+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Dingkang Liang",
+            "Sifan Tu",
+            "Yilin Zhao",
+            "Luofei Tan",
+            "Xin Zhou",
+            "Xianjin Wu",
+            "Yiran Guan",
+            "Xiang Bai"
+        ]
+    },
+    {
+        "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
+        "summary": "Vision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs. We introduce SCHetch, a benchmark for verifiable printed circuit board (PCB) schematic reconstruction from images, which comprises 2171 samples from real hardware designs. Reconstructing PCB schematic artifacts from images requires several capabilities together. The model must first recognize the hundreds of visual elements in the reference image, including circuit symbols, net labels and wiring connections, then reason about the relationships between these elements, before generating the structured Python code that produces native KiCad schematic designs to complete an end-to-end engineering workflow. We evaluate 13 representative VLMs on SCHetch in terms of symbol retrieval, electrical rule compliance, layout overlap, and netlist accuracy. Our results show that even the strongest models struggle to reproduce circuit connectivity faithfully. The best model, GPT-6-Astra, achieves a mean netlist Jaccard of only 51.9% for retrieval-mode reconstruction. We find that the errors exist at several steps in the reconstruction pipeline. These findings highlight how complex engineering tasks require a composition of VLM capabilities and provide a challenging end-to-end test of capabilities.",
+        "url": "http://arxiv.org/abs/2612.19037v1",
+        "published_date": "2026-12-11T18:59:57+00:00",
+        "updated_date": "2026-12-11T18:59:57+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.AI"
+        ],
+        "authors": [
+            "Qinpei Luo",
+            "Ruichun Ma",
+            "Xinyu Zhang",
+            "Lili Qiu"
+        ]
+    },
+    {
+        "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+        "summary": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining these approaches requires an effective interface for coordinating execution, feedback, and recovery. We introduce PLAMI, an agentic framework that PLAns, Monitors, and Intervenes with a frozen VLA policy. It delegates subtasks to the policy and constructs structured execution reports and compact visual summaries to assess progress and diagnose failures. When execution fails, the agent decides whether to retry the policy or make targeted corrections through direct control. This enables our approach to exploit efficient learned motor skills while selectively engaging more costly agent-driven manipulation. All decisions rely solely on robot-accessible information, without privileged environment state or task success signals. We evaluate PLAMI on RoboCasa365, RoboVoLo, and a real UR5 robot. Our approach achieves state-of-the-art performance, with particularly strong gains on long-horizon tasks. On RoboCasa365, PLAMI improves task success by 16.7 points while reducing inference cost by a factor of 3.6 compared with an agent using basic observation and control tools. Extensive ablations demonstrate the benefits of execution feedback for monitoring and selective intervention.",
+        "url": "http://arxiv.org/abs/2612.19034v1",
+        "published_date": "2026-12-11T18:59:41+00:00",
+        "updated_date": "2026-12-11T18:59:41+00:00",
+        "categories": [
+            "cs.RO",
+            "cs.AI",
+            "cs.CV"
+        ],
+        "authors": [
+            "Sara Pieri",
+            "Paul Pacaud",
+            "Josef Sivic",
+            "Shizhe Chen",
+            "Cordelia Schmid"
+        ]
+    },
+    {
+        "title": "FaceDiP: Identity-Level Differential Privacy for Massive Scale Open-Set Face Recognition",
+        "summary": "Face recognition (FR) models are trained on millions of images, which creates potential privacy risks for the people in the training data. Differential privacy (DP) limits how much any single entry of the training data can change the trained model, up to a privacy budget $(\\varepsilon, δ)$. We propose FaceDiP, which pretrains an FR backbone on synthetic identities and then fine-tunes this backbone under DP on real identities by forming groups of identities with a public hash and clipping the gradients per group, with a person and all of their images as the unit of privacy accounting. Unlike regular FR training, FaceDiP computes margin losses over ad-hoc prototypes estimated from the images of each training step, instead of storing class centers. We pretrain FaceDiP on eight synthetic datasets and fine-tune on WebFace42M, to our knowledge the largest FR training under an identity-level DP guarantee. FaceDiP raises the true match rate of its pretrained backbone to 90.31% at a false match rate of $10^{-4}$ on IJB-C at $\\varepsilon=8$, with an accuracy of 99.37% on LFW. At equal budget and compute, FaceDiP exceeds the best of six prior methods by 3.32% at this false match rate on IJB-C. We will release source code.",
+        "url": "http://arxiv.org/abs/2612.19012v1",
+        "published_date": "2026-12-11T18:55:07+00:00",
+        "updated_date": "2026-12-11T18:55:07+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Ünsal Öztürk",
+            "Hatef Otroshi Shahreza",
+            "Sébastien Marcel"
+        ]
+    },
+    {
+        "title": "Monocular-Inertial Multi-Gate State Estimation for Real-Time Autonomous Drone Racing",
+        "summary": "Autonomous drone racing requires traversing a known sequence of gates at high speed while localizing onboard without GPS, where small errors rapidly lead to failure. Visual-inertial odometry (VIO), the standard solution, accumulates drift and degrades under motion blur in aggressive flight. Gates at known positions can remove this drift, as each detection provides an absolute, drift-free geometric constraint. Several recent systems still keep VIO alongside the gates, with its cost and blur sensitivity, while gate-only pipelines are limited by how precisely gates are detected and how fully their geometry is used. We present a gate-only real-time system using just a monocular rolling-shutter camera and an inertial measurement unit, with three contributions. First, we introduce a gate-corner detector trained predominantly on synthetic imagery, with domain adaptation to bridge the sim-to-real gap and a keypoint loss for geometric precision. Second, we propose a multi-gate global Perspective-n-Point formulation that fuses the corners of all visible gates into a single, well-conditioned pose. Third, we develop a dual-state Kalman filter that compensates for perception latency and shields the flight controller from the abrupt corrections of sparse updates. On a public high-speed racing dataset, the system achieves decimetre-level accuracy, comparable to the strongest prior monocular approach but without a VIO front-end, whereas inertial and visual-inertial baselines drift by metres. A robustness study shows graceful degradation as detections worsen. Deployed onboard at the Abu Dhabi Autonomous Racing League (A2RL), the system ran in real time and completed full multi-lap races from qualifying to the finals.",
+        "url": "http://arxiv.org/abs/2612.19001v1",
+        "published_date": "2026-12-11T18:50:37+00:00",
+        "updated_date": "2026-12-11T18:50:37+00:00",
+        "categories": [
+            "cs.RO",
+            "cs.CV"
+        ],
+        "authors": [
+            "Rodrigo Da-Silva-Gomez",
+            "Javier Melero-Deza",
+            "Rafael Perez-Segui",
+            "Miguel Fernandez-Cortizas",
+            "Martín Molina",
+            "Pascual Campoy"
+        ]
+    },
+    {
+        "title": "What, Where, Why: Explainable Weight-Space Debiasing of Vision-Language Models",
+        "summary": "Vision-language models can base their predictions on the wrong evidence, relying on spurious context rather than class-defining visual features. Post-hoc debiasing can suppress such shortcuts without retraining the model, but often leaves unclear what is removed, where it resides, and whether useful class evidence is lost. We introduce WeFix, which discovers unknown shortcuts in CLIP and uses mechanistic explanations to guide targeted weight edits. Starting from class names, WeFix first identifies what spurious attributes the model relies on through human-readable terms, then locates where they are encoded by tracing their influence to fine-grained attention components. It then reveals why the shortcut influences predictions by isolating components that prioritize spurious attributes over class evidence, and selectively removes their influence through a closed-form weight edit. WeFix requires neither prior knowledge of the bias nor task images. When unlabeled images are available, WeFix+ grounds the same process in visual evidence. Across three benchmarks and nine CLIP backbones, WeFix improves mean worst-group accuracy by 11.3 points over the strongest baseline without a bias prior, while making the targeted computations interpretable.",
+        "url": "http://arxiv.org/abs/2612.18990v1",
+        "published_date": "2026-12-11T18:46:21+00:00",
+        "updated_date": "2026-12-11T18:46:21+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Matteo Morellini",
+            "Francesco Gentile",
+            "Davide Talon",
+            "Elisa Ricci",
+            "Lorenzo Vaquero"
+        ]
+    },
+    {
+        "title": "Looking Without Seeing: Visual Grounding Is Frozen at the Prompt in Vision-Language Models",
+        "summary": "Vision-language models (VLMs) keep attending to image tokens while they generate, and many methods prune, amplify, or otherwise manipulate that generation-time attention. We ask what it adds once the prompt has been read. In option-based visual question answering, little. Cutting a model's access to the image during generation changes 34% of its answers, yet the changes that alter correctness are nearly as likely to help as to hurt (46% vs. 54%); cutting the same access at the prompt makes 73% of them harmful. Pooled over ten VLMs (2B to 32B), 87% of the image's accuracy gain is already secured when only the prompt can see the image. Generation does integrate what it reads: another image's keys and values hurt more than none. But the content is largely redundant. Answers that need the image survive generation-time blinding as often as they survive a strength-matched knockout of random prompt text. State corruption and a cross-image transplant place the prompt-time encoding in mid-depth question-token states. Blinded models keep describing the image without noticing the loss, and chain-of-thought does not move the depth at which the answer locks in. The redundancy shrinks the more the output must specify. On the same A-OKVQA images, multiple-choice answers keep about 100% of the gain at the prompt, option-free answers 83% in 7-8B models and up to 95% at 14B, and detailed descriptions about a third. In captioning, blinding during generation raises object hallucination fourfold on average. Evicting image keys and values after the prompt frees 69% of the decode-time KV cache at a cost of 2.1 points, and survival under blinding is a training-free confidence signal.",
+        "url": "http://arxiv.org/abs/2612.18988v1",
+        "published_date": "2026-12-11T18:43:33+00:00",
+        "updated_date": "2026-12-11T18:43:33+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Mahyar Ghazanfari",
+            "Milad Heidari Sorkhehdizaj",
+            "Peng Wei"
+        ]
+    },
+    {
+        "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+        "summary": "A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms. Each audited H-pack pairs the complete generated clip with its original commanded actions and source provenance, without assigning a task success label. On shared WorldArena scenes, Echo-RoboWorld achieves higher aesthetic quality (AQ) and lower FID and FVD than open baselines conditioned on text and an initial frame. In ERWBench's motion-focused evaluation, it outperforms DreamDojo with an Overall score of 75.32 versus 58.79. To probe action following, we hold or reverse the commanded trajectory and generate counterfactual futures from the same initial frame. During continued world-action pretraining at a fixed update count, expanding Mixture-H from 10k to 982k distinct windows monotonically reduces held-out action loss from 0.02561 to 0.00781. In a RoboTwin fine-tuning pilot, replacing 20% of simulator head views raises clean Elo by +52 over simulator-only training, whereas larger quotas hurt clean performance despite gains under randomization. Together, these results point to a single world model as a data platform for both pretraining and task fine-tuning.",
+        "url": "http://arxiv.org/abs/2612.18985v1",
+        "published_date": "2026-12-11T18:42:05+00:00",
+        "updated_date": "2026-12-11T18:42:05+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Weiyang Jin",
+            "Haoyu Wu",
+            "Songchun Zhang",
+            "Jun-hao Zhuang",
+            "Yaowei Li",
+            "Zihan Su",
+            "Yuming Li",
+            "Haoran Li",
+            "Xinyu Lian",
+            "Xiaoxiao Ma",
+            "Sihan Xu",
+            "Shuai Liu",
+            "Haoyang Huang",
+            "Zeyue Xue",
+            "Nan Duan",
+            "Xihui Liu"
+        ]
+    },
+    {
+        "title": "Topology Governs Steerability: Geometry and Causal Control of Physical Variables in V-JEPA 2",
+        "summary": "Video world models learn rich motion representations, yet linear decodability does not guarantee causal control. We study a frozen V-JEPA 2 encoder on a simplified synthetic testbed (16-frame single-disk videos) to isolate how representation geometry governs steering across direction, speed, and acceleration. Under leak-free salience pooling and held-out-value evaluation, all three variables are strongly linearly decodable and, contrary to prior claims, comparably redundant (67-71 rounds of linear probe erasure before $R^2$ halves). Instead, topology separates them: speed and acceleration lie on open curves, whereas direction forms a closed ring separating motion axis from travel direction. This ring exposes two linear steering failures. First, straight-line edits stray off the representation curve for all three variables, yet break only for direction in our tests. Straight paths across the ring cut through its hollow center (0/1,148 clips), creating \"ghost states\" where motion axis and speed survive while direction collapses. Second, even when linear steering jumps directly to a valid direction at layer 16, downstream encoder attention rotates it away (77% of decay), leaving only 25% of the shift four blocks later. In contrast, a single on-manifold edit targeting a periodic spline keeps 76% after four blocks (3.6x linear steering at matched size) and beats four-layer linear clamping at similar cost. Most importantly, it redirects V-JEPA 2's 12-layer latent predictor onto the target direction (89% of achievable gain vs. 6.6% for linear steering, or 38% at matched size). While margins may shift in complex natural video, satisfying a linear probe is not the same as steering a world model.",
+        "url": "http://arxiv.org/abs/2612.18975v1",
+        "published_date": "2026-12-11T18:33:13+00:00",
+        "updated_date": "2026-12-11T18:33:13+00:00",
+        "categories": [
+            "cs.AI",
+            "cs.CV",
+            "cs.LG"
+        ],
+        "authors": [
+            "Vishal Das",
+            "Vivek Khetan"
+        ]
+    },
+    {
+        "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+        "summary": "Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.",
+        "url": "http://arxiv.org/abs/2612.18943v1",
+        "published_date": "2026-12-11T18:09:33+00:00",
+        "updated_date": "2026-12-11T18:09:33+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Shengming Yin",
+            "Zhening Liu",
+            "Ningyuan Tang",
+            "Zekai Zhang",
+            "Yanran Zhang",
+            "Chenyang Zhu",
+            "Kun Yan",
+            "Xiao Xu",
+            "Jiahao Li",
+            "Kaiyuan Gao",
+            "Yuxiang Chen",
+            "Jie Zhang",
+            "Xiaoyue Chen",
+            "Zikai Zhou",
+            "Lihan Jiang",
+            "Donghao Zhou",
+            "Shuo Cao",
+            "Zihao Liu",
+            "Binxuan Zhao",
+            "Jiahao Wang",
+            "Qihang Ai",
+            "Rui Song",
+            "Yitong Wang",
+            "Zhendong Wang",
+            "Yan Shu",
+            "Zhouyang Li",
+            "Niantong Li",
+            "Weixu Qiao",
+            "Guangzheng Hu",
+            "Hu Wei",
+            "Yanan Wang",
+            "Bing Zhao",
+            "Yunfei Mao",
+            "Siyu Wang",
+            "Hongqing Chen",
+            "Chang Si",
+            "Zhixiang Ruan",
+            "Xing Wang",
+            "Langshi Chen",
+            "Man Yuan",
+            "Deqing Li",
+            "Yujia Wu",
+            "Keyue Jiang",
+            "Xingrui Wang",
+            "Kuan Zhou",
+            "Yu Wu",
+            "Hao Meng",
+            "Xiaofei Sun",
+            "Na Ni",
+            "Zenan Liu",
+            "Tingkun Wen",
+            "Xiaoxiao Xu",
+            "Lin Qu",
+            "Dayiheng Liu",
+            "An Yang",
+            "Fei Zong",
+            "Hongzhu Shi",
+            "Hai Xu",
+            "Wei Wang",
+            "Yichang Zhang",
+            "Jiamang Wang",
+            "Lionel M. Ni",
+            "Heung-Yeung Shum",
+            "Bo Zheng",
+            "Chenfei Wu"
+        ]
+    },
+    {
+        "title": "There and Back Again: Higher-Order Bidirectional Consistency for Few-Step Flow Matching",
+        "summary": "Principled few-step generation frameworks such as MeanFlow learn the average velocity over a time interval, and Bidirectional Flow Matching (BiFM) extends them to inversion by tying the forward and backward average velocities over the same interval. However, we observe that BiFM, like MeanFlow, is trained only at states constructed from ground-truth data (i.e., teacher forcing), whereas inversion queries the model at states reached by its own steps. We derive zeroth- and higher-order constraints to train the model at these reconstructed states, along with their first-order forms. Through 2D toy experiments, we show that self-forcing degrades generation, whereas anchoring the reconstructed state to ground-truth data improves reconstruction while preserving generation. Hence, we propose JBiFM, which extends BiFM with a single teacher-forced higher-order term that aligns the instantaneous velocity at the reconstructed state with that at the true state. On ImageNet $256{\\times}256$, JBiFM improves reconstruction at every model scale and generation at larger scales, achieving a 0.169 (16.9-point) higher SSIM than BiFM at 4 steps on SiT-XL/2. When distilling SD3-Medium, JBiFM reduces FID by 7.52 and 4.48 at 1 and 2 steps, respectively, compared to the next-best student, while best preserving the background in real-image editing.",
+        "url": "http://arxiv.org/abs/2612.18933v1",
+        "published_date": "2026-12-11T18:05:22+00:00",
+        "updated_date": "2026-12-11T18:05:22+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Krishna Srikar Durbha",
+            "Shashank Gupta",
+            "Alan C. Bovik"
+        ]
+    }
+]
