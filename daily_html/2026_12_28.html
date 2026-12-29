@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv CS.CV Papers (Visual Language Model) - December 28, 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.dev.js"></script>
+    <!-- Example using Font Awesome (replace with your preferred icon library if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* New Palette: Light, Clean, Futuristic with Teal/Aqua accents */
+            --bg-color: #f8fafc; /* Tailwind slate-50 (Very Light Gray) */
+            --card-bg-color: #ffffff; /* White */
+            --text-color: #1e293b; /* Tailwind slate-800 (Dark Gray-Blue) */
+            --text-muted-color: #64748b; /* Tailwind slate-500 (Medium Gray-Blue) */
+            --header-color: #0f172a; /* Tailwind slate-900 (Very Dark Blue) */
+            --highlight-primary: #14b8a6; /* Tailwind teal-500 */
+            --highlight-secondary: #67e8f9; /* Tailwind cyan-300 */
+            --border-color: #e2e8f0; /* Tailwind slate-200 (Light Gray) */
+            --shadow-color: rgba(15, 23, 42, 0.08); /* Subtle shadow based on slate-900 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem; /* Tailwind gap-6 */
+            grid-template-columns: 1fr; /* Force single column */
+            padding-bottom: 4rem; /* Add padding at the bottom */
+        }
+
+        .bento-item {
+            /* Apply semi-transparent white background and blur */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari prefix */
+            border-radius: 1rem; /* Slightly larger radius */
+            padding: 1.75rem; /* Slightly more padding */
+            border: 1px solid rgba(226, 232, 240, 0.5); /* Lighter border with transparency */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+            overflow: hidden; /* Ensure content doesn't overflow */
+            position: relative; /* For potential pseudo-elements */
+        }
+
+        /* Removed ::before pseudo-element for a cleaner look */
+
+
+        .bento-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px var(--shadow-color), 0 4px 8px rgba(15, 23, 42, 0.06); /* Adjusted hover shadow */
+        }
+
+        .paper-title {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            font-weight: 600; /* Tailwind font-semibold */
+            color: var(--highlight-primary); /* Use new primary highlight */
+            margin-bottom: 0.75rem; /* Tailwind mb-3 */
+            line-height: 1.4;
+        }
+
+        .paper-summary {
+            font-size: 0.875rem; /* Tailwind text-sm */
+            color: var(--text-muted-color);
+            margin-bottom: 1.25rem; /* Tailwind mb-5 */
+            line-height: 1.6;
+        }
+
+        .paper-link {
+            display: inline-flex; /* Use flex for icon alignment */
+            align-items: center;
+            font-size: 0.875rem; /* Tailwind text-sm */
+            font-weight: 600;
+            color: var(--highlight-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Add padding */
+            border-radius: 0.5rem; /* Slightly rounder */
+            background-color: rgba(20, 184, 166, 0.08); /* Subtle teal background */
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .paper-link i {
+            margin-right: 0.5rem; /* Tailwind mr-2 */
+            transition: transform 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background-color: rgba(20, 184, 166, 0.15);
+            color: #0d9488; /* Darker teal on hover */
+            transform: translateY(-1px);
+        }
+        .paper-link:hover i {
+             transform: translateX(2px);
+        }
+
+        .paper-authors {
+            font-size: 0.75rem; /* Tailwind text-xs */
+            color: var(--text-muted-color);
+            margin-top: 1rem; /* Tailwind mt-4 */
+            font-style: italic;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* Tailwind mb-12 */
+            padding-top: 3rem; /* Tailwind pt-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* Tailwind text-4xl or 5xl */
+            font-weight: 700; /* Tailwind font-bold */
+            color: var(--header-color);
+            letter-spacing: -0.025em; /* Tailwind tracking-tight */
+            margin-bottom: 0.5rem;
+            /* Optional: Add a subtle text gradient */
+            /* background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary)); */
+            /* -webkit-background-clip: text; */
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .header p {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: var(--text-muted-color);
+            margin-top: 0.5rem; /* Tailwind mt-2 */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted-color);
+            font-size: 0.875rem; /* Tailwind text-sm */
+            padding-top: 2rem;
+            padding-bottom: 2rem; /* Tailwind py-8 */
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Simple line graphic element (optional) */
+        .line-graphic {
+            height: 1px; /* Thinner line */
+            background: linear-gradient(90deg, rgba(20, 184, 166, 0), var(--highlight-primary), rgba(20, 184, 166, 0));
+            opacity: 0.6;
+            margin: 1.5rem 0; /* Adjust margin */
+        }
+
+        /* Framer Motion requires the script, styles enhance appearance */
+        [data-motion-element] {
+             /* Base styles for elements animated by Framer Motion */
+        }
+
+        .paper-tldr {
+            font-size: 0.95rem; /* Slightly bigger than summary */
+            color: #475569; /* Changed to Tailwind slate-600 (slightly darker than summary) */
+            margin-top: 0.75rem; /* Tailwind mt-3 */
+            margin-bottom: 0.75rem; /* Tailwind mb-2 */
+            /* font-style: italic; */
+            font-weight: bold;
+        }
+
+        .paper-rating {
+            margin-top: 1rem; /* Tailwind mt-4 */
+            margin-bottom: 1rem; /* Tailwind mb-4 */
+            color: #f59e0b; /* Tailwind amber-500 */
+        }
+
+        .paper-rating i {
+            margin-right: 0.125rem; /* Tailwind mr-0.5 */
+        }
+
+        /* Apply consistent star color to sub-ratings */
+        .paper-sub-ratings .rating-item i {
+            color: #f59e0b; /* Match overall rating star color (amber-500) */
+            margin-right: 0.125rem; /* Consistent spacing */
+        }
+
+    </style>
+</head>
+<body class="container mx-auto px-4 antialiased">
+
+    <motion.div
+        initial="{ opacity: 0, y: -30 }"
+        animate="{ opacity: 1, y: 0 }"
+        transition="{ duration: 0.6, ease: 'easeOut' }"
+        class="header"
+        data-motion-element
+    >
+        <h1>VLM Daily Papers</h1>
+        <p>Daily papers related to Video/Language/Multimodal Understanding from cs.CV</p>
+        
+            <p>December 28, 2026</p>
+        
+        <div class="line-graphic mt-4 mb-8 mx-auto w-1/4"></div> <!-- Added line graphic -->
+    </motion.div>
+
+    <div class="bento-grid" id="paper-grid">
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">CannyDrag: Unified Point, Line, and Region Drag Editing via canny Guidance</h2>
+            
+            <p class="paper-summary">As generative models continue to advance, precise spatial controllability in image editing remains an important challenge. Drag-based image editing aims to control spatial changes through handle-target point pairs. However, existing drag-based editing suffers from ambiguity: the same sparse point-pair instruction can lead to different spatial editing results. This ambiguity arises from two related factors. At the instruction level, a point displacement specifies only the motion of the handle point, leaving the behavior of nearby content unspecified. At the supervision level, motion supervision is restricted to local neighborhoods around handle points and imposes limited constraints on surrounding regions. Motivated by this observation, we propose CannyDrag, which represents drag instructions with task-specific canny maps and incorporates them into inversion and progressive denoising for structural guidance beyond local point neighborhoods. The framework first supports point-level local deformation, line-level curve bending, and region-level similarity transformation, thereby refining ambiguous drag instructions into explicit editing objectives. We further construct DragBench-Line and DragBench-Region for evaluating curve bending and similarity transformation, respectively. Qualitative and quantitative experiments demonstrate the effectiveness of CannyDrag.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43825v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Sida Huang, Yilan Gao, Hongyuan Zhang, Xuelong Li</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">BlenderWorks: Can Multimodal Agents Do Real Work in Blender?</h2>
+            
+            <p class="paper-summary">Multimodal coding agents can already generate plausible 3D assets and scenes in Blender, but whether they can handle real production work remains unclear. A working 3D project is far more than a convincing render: favorable camera angles can hide geometric errors, non-rigid motion, or unintended edits to intact components. We introduce BlenderWorks, a benchmark grounded in real engineering practice for end-to-end 3D work in Blender. Comprising 67 tasks curated from measured drawings, technical manuals, and patents, it spans three core workflows: from-scratch construction (Build), procedural and driven animation (Animate), and scene diagnosis and repair (Revise). To verify open-ended scenes with exact 3D precision, we propose a two-stage Bind-then-Probe protocol: a Bind stage maps custom-named objects and hierarchies to semantic parts; a Probe stage then runs 505 executable checks on 3D geometry, kinematics, baseline preservation, and orthographic form. Benchmarking 8 frontier models shows that GPT-6.2 Sol leads at 81.4%, followed by GPT-6.1 Sol (79.6%) and Kimi K3.1 Pro (71.5%). However, even the strongest models solve fewer than half of the tasks completely (49.3%), struggling with cross-view 3D coherence, rigid-body motion, and non-destructive editing. By separating plausible visuals from working deliverables, BlenderWorks offers a diagnostic testbed for reliable 3D engineering.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43824v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Tianfei Ren, Minhao Jing, Haodong Li, Yiran Zhu, Zhen Fang, Bo Zhao, Xiuyang Wu, Chenxi Sun, Hai Huang, Yan Feng, Hengyi Wang, Xinge Peng, Yongxuan Lv, Ruibing Wang, Yuzhu Wang, Yao Zhang, Lin Chen, Zehui Chen, Jie Huang, Feng Zhao</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">VSMM: VMamba With a Spatial Modulation Module for Facial Action Unit Detection</h2>
+            
+            <p class="paper-summary">Facial Action Unit (AU) detection remains challenging due to subtle local facial variations and complex correlations among different AUs. Modeling interactions between distant facial regions requires repeated feature propagation in conventional convolutional encoders, whereas global self-attention becomes computationally costly as the number of spatial tokens increases. To address these issues, we propose a VMamba with a Spatial Modulation Module for Facial Action Unit Detection (VSMM) method. It employs VMamba, an efficient visual state space model, as the visual encoder to aggregate facial context across spatial locations through two-dimensional selective scanning, while multi-scale temporal differences are integrated with its representations to encode facial motion cues. To transform dense facial features into AU-specific representations, we introduce a Spatial Modulation Module (SMM) with AU-specific learnable spatial maps initialized from anatomical region priors and subsequently optimized end-to-end. These maps modulate query-token attention logits before softmax, guiding each AU query to aggregate features from relevant facial regions. Finally, graph attention models inter-AU dependencies, followed by temporal convolution to capture AU-specific temporal dynamics. The refined representations are then used to predict the activation probability of each AU in each frame. Experimental results on the BP4D and DISFA datasets demonstrate that VSMM achieves state-of-the-art performance in AU detection.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43789v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Zeda Lu, Wanbing Liao, Dong Li</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.15000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">DesignX: Coding and Generation for Recommendation-Based Visual Design</h2>
+            
+            <p class="paper-summary">Despite recent advances in AI visual generation, professional design still faces two challenges: enabling non-experts to create professional-quality designs and converting raster images into unified, editable representations of raster images, vector graphics, and text. To address these challenges, we present \textbf{DesignX}, a recommendation-based visual design agent that enables both professional design creation and raster image decomposition. For the visual design agent, we construct a large-scale template library covering diverse visual design categories and develop three specialized skills: a cataloging skill for organizing and continuously expanding the template library, a coarse-to-fine retrieval skill for efficiently identifying relevant templates, and a generation skill that adapts templates according to user requirements. We also introduce a preference memory that makes recommendations more personalized with each interaction. Beyond raster-only generation, we introduce a raster image decomposition framework consisting of a vision-language model (VLM), an RGBA-based diffusion transformer (DiT), and a text-attribute predictor. Specifically, we design a structured decomposition protocol that enables the VLM to parse visual design into six editable elements with positions and descriptions while directly generating code for simple vector primitives. The RGBA-based DiT extracts individual layers from VLM descriptions and completes occluded regions, while the text-attribute predictor jointly predicts typography attributes through a multi-head Transformer architecture. Furthermore, we introduce synthetic collage data augmentation to improve model robustness. Finally, we establish a comprehensive visual design benchmark spanning diverse categories to facilitate future research.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43775v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Bin Xia, Jian Wang, Jiehui Huang, Wenhu Zhang, Chengyao Wang, Sitong Wu, Mingkang Zhu, Meng Chu, Zhao Wang, Yitong Wang, Changsheng Lu, Wenbo Li, Bei Yu, Jiaya Jia</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.2, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Relay Forcing: Real-Time Streaming Video Generation at 1.58 NFE</h2>
+            
+            <p class="paper-summary">Most recent works on interactive world models distill offline teachers into few-step streaming students through Distribution Matching Distillation (DMD). However, this distillation is heterogeneous, as DMD must not only reduce steps but also address exposure bias and adapt bidirectional attention over a full clip to causal or windowed attention for generating video chunk by chunk. To resolve this mismatch, we introduce Relay Forcing, which pretrains a relay teacher in the streaming regime of the student so that DMD is homogeneous and focuses on reducing steps. In each window, our relay DiT attends bidirectionally over an attention sink, clean relay frames, and noisy targets, passing trailing denoised targets as the next relay frames. To mitigate exposure bias, we add noise to ground truth history in each window and reconstruct it without gradients to rehearse imperfect context. We then initialize the student and critics from this teacher and attach a nonlinear trajectory head to unroll eight ODE steps at the floating point operations (FLOPs) of 1.58 relay DiT passes, reported as 1.58 in the number of function evaluations (NFE) per chunk. Since the trajectory is unrolled rather than collapsed into one step, we apply DMD across all steps and a GAN loss only to the later steps to sharpen details while limiting disruption to scene geometry and camera motion. On Wan2.2-TI2V-5B and LTX-2.3-22B, Relay Forcing reaches 27.3 and 25.2 FPS with 0.44 and 0.95s latency on one H200 GPU, running faster than prior streaming world models and surpassing them in visual quality and camera control on 15 and 60s videos. Our code, data and models are all available at https://github.com/mvp-ai-lab/Relay-Forcing.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43772v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Yanzuo Lu, Ronglai Zuo, Shuiyang Mao, Wei Liu, Stefanos Zafeiriou, Jiankang Deng</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.25, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Better Positions or Different Values? Rethinking Confidence Ranking in Guided Masked Image Generation</h2>
+            
+            <p class="paper-summary">Confidence ranking in masked image generation favors positions whose sampled tokens have high model probabilities, and its advantage over random positions depends on the sampling temperature. Hayakawa et al. (2026) showed how ranking induces implicit cooling in a single sampling step. Under assumptions about complete image generation, we turn this local effect into a temperature rule for text-to-image models with classifier-free guidance. We develop the rule on one model and test it on three more. As predicted, ranking helps above the best tested temperature for random positions but offers little advantage at that temperature. On MMaDA-8B, ranking at a fixed strength improves Fréchet Inception Distance (FID) by 16.4 at temperature 1.4 but worsens it by 6.1 at 1.0. After separate temperature tuning, the one-sided 95% upper limit on ranking's FID gain is below 2 in each of 12 held-out comparisons at standard step counts. We extend the single-step analysis to samplers that commit many positions at once or use different probabilities to sample values and rank positions. The resulting approximation predicts the distribution of committed values more accurately and provides a starting point for tuning ranking strength. At a shared temperature, drawing values from this distribution at random positions recovers 95-104% of ranking's FID gain in seven settings across five models. We also show that changing position scores alone can weaken the guidance reflected in committed values. These findings call for temperature-calibrated baselines and guidance controls when the scoring rule changes effective guidance.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43768v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Xiaosheng He, Feng-Lin Liu, Lin Gao, Yu-Kun Lai, Huangying Zhan, Shin-Fang Chng, Yi Xu, Guosheng Lin</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.30000000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering</h2>
+            
+            <p class="paper-summary">Can one recorded grasp teach a robot to pick up a bottle in many kitchens? A video generator can change the lighting yet show the bottle rising before the fingers close. ManyWorlds keeps the recorded actions as labels. We check that the edit took effect and compare visible robot and object tracks at corresponding times in the source and edited videos. In a human audit, screening reduced the estimated share of action-incompatible videos from 23.9% to 3.3%. With equal numbers of variants per demonstration from the same pool, mean RoboTwin success rose from 29.2% with random selection to 38.3% with screening. Screening also helped under three visual shifts on a real robot. Screened videos outperformed our strongest 2D augmentation on two of four RoboTwin tasks. We release 80,894 video-action pairs across 25 embodiments.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43752v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Yuzhuo Chen, Xinyu Wang, Huafeng Shi, Haoqin Hong, Jiahang Tu, Yucheng Wang, Shujuan Li, Zhiyuan Song, Teng Xi, Guoxin Zhang, Zehua Ma, Weiming Zhang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.35000000000000003, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">3DPoV: Improving 3D understanding via Patch Ordering on Videos</h2>
+            
+            <p class="paper-summary">Visual foundation models have achieved remarkable progress in scale and versatility, yet understanding the 3D world remains a fundamental challenge. While 2D images contain cues about 3D structure that humans readily interpret, deep models often fail to exploit them, underperforming on tasks such as multiview semantic consistency--crucial for applications including robotics and autonomous driving. We propose a self-supervised approach to enhance the 3D understanding of vision foundation models by (i) introducing a temporal nearest-neighbor consistency loss that finds corresponding points across video frames and enforces consistency between their nearest neighbors, (ii) incorporating reference-guided ordering that requires patch-level features to be not only expressive but also consistently aligned, and (iii) constructing a mixture of video datasets tailored to these objectives, thereby leveraging rich 3D information. Our method, 3DPoV, achieves state-of-the-art performance in keypoint matching under viewpoint variation, as well as in depth and surface normal estimation, and consistently improves a diverse set of backbones, including DINOv3. Code is available at https://github.com/Ioana-Simion/3DPoV.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43730v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Ioana Simion, Mohammadreza Salehi, Shashanka Venkataramanan, Cees G. M. Snoek, Yuki M Asano</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.4, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">ReCollage: Self-Supervised Token Collages as Memory for Controllable Video Generation</h2>
+            
+            <p class="paper-summary">Long video generation requires history compression that preserves informative content to maintain consistency within limited context budgets. Existing KV-cache policies remain compatible with high-performing autoregressive models by selecting informative history tokens, but often rely on hand-designed rules that overlook uneven information density or favor recent observations. Reconstruction-based compression learns adaptive memory representations, but requires additional generator training to use them, complicating integration with existing high-performing video diffusion models. To combine the strengths of both approaches, we introduce ReCollage, a self-supervised method that learns through reconstruction to select informative VAE tokens from past frames as collage memory for video generation. A context encoder compresses history via learnable queries into the collage memory, which is supplied as an inpainting condition to a video diffusion model for reconstruction. During training, content-dependent selections that retain informative VAE tokens while reducing redundancy emerge, making collage an effective history representation. The frozen selector supports two interfaces: sparse memory conditioning and an autoregressive KV-cache policy. We evaluate them on general and revisit benchmarks spanning jointly hand-and-camera-controlled generation and text-to-video generation. Under matched memory budgets, ReCollage improves the recovery of content despite intervening distractors and repetitive intervals. These experiments demonstrate ReCollage's effectiveness for long-video history compression. Please see our project page at https://vicky0522.github.io/recollage-webpage/ .</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43692v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Wenqi Ouyang, Yifan Zhou, Yuxi Wang, Yushi Lan, Zeqi Xiao, Xiaoyang Kang, Lei Yang, Shuai Yang, Xingang Pan</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.45, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">What Must Survive Compression? Observable Equivalence and Raster Repair for Exact Local Feature Replay</h2>
+            
+            <p class="paper-summary">Can a lossy image archive retain enough evidence to rerun a feature extractor whose scoring rule is chosen after encoding? For a declared family of scorers over fixed coarse proposals with bounded local rescoring, the central object is the set of sites that could ever be selected. We prove that two images are indistinguishable for the entire family if and only if they share this possible-winner set and identical raw patches there. This observable-equivalence theorem turns a possible-optimality test into a precise archival target and a conditional counting bound. We also give a finite raster repair that writes the required observations into an ordinary image. Since quantization can promote new competitors even when original candidate patches are intact, encoder and decoder alternate between rerunning the detector and restoring the source reads of newly competitive sites; termination does not require the spurious set to shrink monotonically. On 950 held views exact replay is achieved below lossless JPEG XL at the primary operating point; coding efficiency is a separate profile-dependent question, with a sparse-residual baseline beating that primary stream while the separate PYR1 profile retains an 8.80% advantage. Downstream experiments establish repeatability of decisions and match sets, not a general accuracy or localization gain. Unrestricted future detectors can require almost every source pixel.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43685v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Xingchen Liu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.5, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">High-Resolution Image Harmonization with Adaptive-Interval Color Transformation</h2>
+            
+            <p class="paper-summary">Image harmonization aims to adjust the foreground appearance to seamlessly blend with the background, serving as a crucial step in image composition. To avoid the prohibitive computational cost of full-resolution pixel-wise inference,existing high-resolution image harmonization methods typically predict transformation parameters at low resolution and apply them via either global color adjustments or spatially upsampled parameter maps. However, these strategies either lack the capacity to capture local color variations or rely on lossy spatial interpolation of parameter maps, failing to capture local color non-linearities at high resolution. To address this problem, we propose Adaptive-Interval Color Parameterization (AICP), a framework that predicts pixel-wise affine transformation coefficients and adaptively adjusts color-axis sampling intervals to model local color non-linearities at high resolution. First, at low resolution, a parameter network generates position-dependent three-dimensional lookup tables (3D LUTs) that map the channel color value and pixel spatial coordinates to the corresponding affine coefficients. Second, the network further predicts position-dependent sampling intervals to construct per-channel adaptive-interval 3D LUTs, enabling the representational capacity to be adaptively allocated based on local color distributions. Finally, a customized CUDA kernel queries the per-channel LUTs using the color value and spatial coordinates of each pixel to obtain per-pixel affine coefficients, which are applied to produce the harmonized output with high computational efficiency. Extensive experiments demonstrate that the proposed method achieves state-of-the-art performance with a compact architecture and an improved accuracy-efficiency trade-off. The code is available at https://github.com/lingtianxia123/AICP.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43679v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Quanling Meng, Qinglin Liu, Zonglin Li, Xiangyuan Lan, Shengping Zhang, Liqiang Nie</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.55, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">IAU-Bench: A New Benchmark Towards Fine-Grained Industrial Anomaly Understanding with Multimodal Large Language Models</h2>
+            
+            <p class="paper-summary">As industrial inspection moves toward flexible quality control, detecting abnormality alone is often insufficient. A useful inspection model should understand what is abnormal, where the evidence appears, and how the defect affects the inspected object, so that anomaly decisions are grounded in object-specific visual evidence. Existing industrial anomaly resources mainly support recognition/localization protocols or evaluation-only question answering, leaving understanding-oriented supervision and automatic evaluation misaligned. To bridge this gap, we introduce IAU-Bench, a new training-and-evaluation dataset for Industrial Anomaly Understanding. In this dataset, each example pairs a normal reference with a query image and asks a multiple-choice question about anomaly evidence, object context, or defect implications. In total, IAU-Bench contains 91,308 questions over 111 object categories and 362 defect categories, with answer labels and four-stage inspection traces. Based on IAU-Bench, we post-train Qwen3-VL-8B-Instruct into Anomaly-IAU-8B with supervised fine-tuning and rule-based Group Relative Policy Optimization (GRPO). Anomaly-IAU reaches 90.2/67.2 accuracy/BERTScore-F1 on IAU-Bench and 84.20 average accuracy on MMAD, with gains concentrated on defect analysis, description, localization, and object-level reasoning. These results show that anomaly understanding supervision helps models move from defect detection to evidence-grounded industrial judgment and remains effective on an external benchmark.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43678v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Dongqing Liu, Mengshi Qi</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.6000000000000001, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Rule-Faithful Schema Filling for Subject-Aware Distractor Localization</h2>
+            
+            <p class="paper-summary">Subject-aware distractor localization labels candidate objects by following a published decision tree around a designated subject. This rule structure exposes a faithfulness failure in vision-language models. A model may describe evidence for one branch while emitting a label from another branch. We call this failure a schema violation because the output cannot be faithfully recomposed under the task schema. We propose audit-guided schema filling, a rule-faithful framework that separates visual judgment from rule composition. The study treats rule faithfulness and visual accuracy as separate targets. Schema filling eliminates branch-level contradictions by deterministic recomposition, while visual judgment errors remain possible. We also distinguish a conservative strict schema from a softer attention-oriented operating point. This design makes recall trade-offs explicit inside a rule-defined visual localization task. Overall, schema filling provides a scoped correction layer for faithful decision-tree execution in SADL.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43666v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Cao-Tri Nguyen, Nguyen-Khoa Luong, Vinh-Tiep Nguyen, Minh-Triet Tran</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.65, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">GOLD: Gravity-Free, Orientation-Invariant LiDAR Place Recognition with Utonia-Distilled Features</h2>
+            
+            <p class="paper-summary">LiDAR place recognition is mostly studied on road vehicles, where the sensor stays level. Handheld and aerial platforms and tilted mounts offer no such guarantee. The strongest methods, however, rely on bird's-eye views, range images, or networks trained on upright scans, and degrade already at a moderate tilt. We propose to learn the orientation invariance in the point features themselves, by distilling a 3D foundation model into a compact student whose input we rotate at random. The features of the foundation model transfer across sensors and scenes, but change with the orientation of the scan. The student learns to reproduce those of the upright scan from any orientation. The descriptors and the geometric verifier that we build on the student thus need no inertial unit and no ground plane. The verifier returns the six-degree-of-freedom relative pose. We train on a few KITTI sequences and evaluate zero-shot on single raw scans from handheld, aerial, and vehicle datasets. Within a session, our method, GOLD, is ahead of the strongest methods that assume a level sensor, on handheld and aerial platforms and on sensors with few beams. Its recall stays flat when we rotate the scans onto their side, where the released models that we tested collapse. GOLD runs online on a desktop GPU. We release code and weights.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43654v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Simone Ferrari, Emanuele Giacomini, Luca Di Giammarino, Giorgio Grisetti</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.7000000000000001, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">PrefillViT: Understand Globally, Refine Selectively</h2>
+            
+            <p class="paper-summary">Deciding where high resolution pays off requires understanding the image, yet understanding itself consumes compute. We introduce \textbf{PrefillViT}, which decouples spatial resolution from semantic depth within one shared Vision Transformer. A full-depth coarse prefill pass uses $1/16$ of the dense attention pairs. It selects regions for refinement, caches context at every layer, and supplies final features elsewhere. A second pass refines the selected regions without recomputing unrefined tokens. Two findings emerge. First, \emph{semantic depth drives task-specific spatial allocation}. On the same COCO scenes, person and vehicle detectors have a mean refinement mask IoU of $0.231$ with full-depth routing, $0.429$ with half-depth routing, and $0.477$ when fine-tuning DVSP's CNN. In a separate token-matched comparison, PrefillViT leads DVSP with a frozen CNN by $2.18$--$2.44$ Box AP. Second, \emph{the value of reading coarse context varies across tasks, while write-back has little effect}. At fixed weights, omitting fine-to-coarse updates changes the primary metric by at most $0.5$ points across four tasks. Removing coarse context costs $7.61$ Box AP on COCO ($1.43$ after adaptation) and $0.23$ percentage points on ImageNet-1k with MAE-L. On EVA-02-B, PrefillViT at $1536^2$ gains $4.1$ $\mathrm{AP}_S$ and $1.2$ Box AP over dense $1024^2$ inference at similar detector latency. On EVA-02-L, it speeds up the detector $2.93\times$ before soft-NMS while retaining over $98\%$ of dense Box AP.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43642v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Gaoxiang He, Bin Zhu, Bo Xie, Yi Chen, Xuanling Feng</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.75, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Video Diffusion Models as Critics: Learning 3D Hand Reconstruction from Unlabeled Video</h2>
+            
+            <p class="paper-summary">We propose CriticHand, a method for learning 3D hand reconstruction from unlabeled video by exploiting the spatial understanding of video diffusion models. Existing hand reconstruction models rely heavily on large-scale datasets acquired with specialized capture systems or annotated through costly manual effort and optimization. Annotation inaccuracies and differences across capture setups can limit their generalization. We show that a frozen video diffusion model conditioned on the predicted hands can serve as a differentiable critic that is sensitive to both the 2D location and the depth of a hand: a hand at an incorrect position or depth makes the diffusion output inconsistent with the observed scene, increasing the model's flow-matching loss on the observed video. Using this signal to supervise MANO parameters requires a differentiable connection between the predicted hand geometry and the video diffusion model. We therefore render depth maps of the predicted hand meshes, composite them with estimated scene depth, and use the resulting depth control video to condition the frozen model. Gradients of the flow-matching loss then propagate through the renderer into the hand reconstruction model, enabling training without hand annotations. With just one hour of unlabeled egocentric video, CriticHand improves state-of-the-art off-the-shelf hand reconstruction models, reducing camera-space 3D hand error by 33-74% and also improving performance on a domain unseen during adaptation. Joint training with labeled data from existing datasets further improves performance on the unlabeled domains while largely preserving accuracy on the labeled ones.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43640v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Zhexin Liang, Yuxi Wang, Wenqi Ouyang, Xingang Pan</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.8, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps</h2>
+            
+            <p class="paper-summary">Vision-language-action models (VLAs) often struggle with precise manipulation because image observations do not directly provide the metric 3D geometry of the physical environment. We introduce PointmapVLA, the first VLA pretrained at scale with robot-centric pointmaps for joint 3D spatial understanding and robot control. Because pretrained VLM backbones lack a prior for interpreting pointmaps, we jointly pretrain on pointmap-augmented robot demonstrations and 3D spatial VQA, supervising 3D grounding, metric localization, and spatial relation reasoning alongside action prediction. To support this pretraining, we construct a pointmap-paired corpus of 210.3K robot demonstrations and 10.7M 3D spatial VQA examples. PointmapVLA achieves 99.0% on LIBERO, 92.4% on LIBERO-Plus, and 78.2% on RoboCasa, outperforming recent state-of-the-art VLAs and WAMs on LIBERO-Plus and RoboCasa. In real-world manipulation, it outperforms all compared baselines on every task, including under unseen target heights, lighting, and camera viewpoints. Project page: https://godnpeter.github.io/PointmapVLA-projectpage/</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43639v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Dongyoon Hwang, Dongjin Kim, Byungkun Lee, Kyungmin Lee, Dohyun Lee, Hojoon Lee, Minho Park, Jaegul Choo</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.8500000000000001, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">WorldClaw 2.0: Agentic Generation of Interactive 3D Worlds</h2>
+            
+            <p class="paper-summary">Authoring an interactive 3D world requires the layout of a scene, the movable parts of its objects, and the motions of its characters to support the activities. We present WorldClaw~2.0, a multi-agent framework for building and revising such worlds from text, reference images, or coarse 3D geometry. Hy4 develops a shared world script, constructs the terrain, and populates it with generated, retrieved, or procedurally modeled assets. GPT-6.3 Astra or Claude Opus 5.5 then refines the scene using rendered views. To enable scripted interactions, the agents define joints for movable parts and adapt motions to the human, animal, and mechanical characters they generate. Agents use MuJoCo to simulate these interactions offline for verification and in real time during exploration. Across diverse prompts and visual styles, WorldClaw 2.0 generates spatially coherent environments in which detailed assets remain individually editable, characters can move and interact, and objects respond to contact and applied forces.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43629v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jinpeng Li, Yuxin Wen, Keyang Ye, Hanze Jia, Yang Li, Chunchao Guo, Yonglong Tian</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.9, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">0-CLIP: Training-free Anomaly Detection Hidden in CLIP's Projection</h2>
+            
+            <p class="paper-summary">CLIP-based zero-shot anomaly detection commonly improves dense discriminability through prompts or adapters trained on auxiliary data. However, reliable transfer to unseen domains remains a practical challenge. This motivates a closer examination of how much anomaly information is already present in CLIP itself. Our preliminary experiments show that CLIP's frozen visual projector $P$ contains useful dense anomaly structure, but its patch-level scores tend to rank normal and anomalous regions in the wrong order. Based on this observation, we introduce 0-CLIP, a training-free method that converts $P$ into a patch-to-text anomaly operator. The construction reverses the normal-abnormal score polarity, forms a compact operator from the principal singular directions of $P$, and selectively recovers lower-energy directions using a separation criterion computed on the first unlabeled test image of each category. Without any labeled data, the resulting operator yields both pixel-level anomaly maps and image-level anomaly scores. Across industrial and medical benchmarks, 0-CLIP achieves performance competitive with training-based methods, and ablation studies show the effectiveness of the proposed method. These results suggest that substantial dense anomaly discriminability is already latent in CLIP's frozen visual projector and can be exposed without training.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43603v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Chenxu Wu, Zihao Wan, Wenxin Ma, Xu Zhang, Yupei Li, Fenghe Tang, Fengyuan Liu, Zihang Jiang, S. Kevin Zhou</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.9500000000000001, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">PanoGS-SLAM: Globally Consistent 3D Gaussian SLAM for Panoramic Streams</h2>
+            
+            <p class="paper-summary">Panoramic 3D Gaussian Splatting (3DGS) SLAM combines $360^\circ$ environmental perception with high-quality Gaussian map reconstruction, supporting robotics and autonomous navigation. However, existing 3DGS-SLAM methods formulate geometric constraints under the pinhole camera model and fail to capture the spherical camera geometry of panoramic images. Directly transferring them to panoramic inputs causes pose and geometry errors that accumulate over long sequences, leading to severe pose and scale drift. To address these challenges, we present PanoGS-SLAM for camera pose estimation and globally consistent Gaussian map reconstruction from unposed panoramic streams. Given overlapping $360^\circ$ image windows, the panoramic recurrent frontend combines feed-forward initialization and recurrent rendering feedback for efficient local submap refinement. To capture spherical camera geometry, a spherical bundle adjustment is developed to minimize tangent-space residuals on the viewing sphere, preventing spherically varying distortions from degrading intra-window pose and geometry. To limit pose and scale drift over long sequences, the backend registers local submaps to the global map and propagates corrections to camera poses and Gaussians through a global Sim(3) factor graph. Experiments on synthetic and real-world indoor and outdoor benchmarks demonstrate accurate camera tracking and high-quality novel-view synthesis.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43588v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Boyang Lan, Wenhao Zhang, Lai Jiang, Yichen Guo, Fei Li, Sixuan Dong, Yufeng Wang, Mai Xu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">When Visual Facts Do Not Compose: Diagnosing and Repairing Evidence Use in Vision-Language Models</h2>
+            
+            <p class="paper-summary">Vision-language models (VLMs) can correctly recognize individual visual facts yet fail to compose them into a correct answer. To investigate this gap, we introduce SideBind, a controlled diagnostic task that preserves natural multi-object scenes while restricting question dependencies. Substantial compositional failures persist even when the required facts are independently reported correctly, and we observe a similar gap in GQA-Sub reasoning chains. More strikingly, when sufficient textual facts are provided, adding the consistent original image reduces Qwen3.5-4B accuracy by 25.3 percentage points on a SideBind diagnostic cohort; most induced errors return the non-target object's true color. From these diagnostics, we derive an evidence-path design principle: separate evidence acquisition from use, explicitly resolve the target, and constrain the evidence delivered to the answer. Object-Centric Repair is a training-free realization of this principle, testing whether changing the evidence path alleviates the diagnosed failures. It improves composition across six visual backbones on SideBind, recovers most diagnosed failures, and transfers to adapted PACO and MultihopSpatial tasks. By linking behavioral diagnosis to design and validation, our study highlights selective evidence use as a direction for reliable and diagnosable visual reasoning.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43573v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Junhao Zhang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">VILM: Voxel-Indexed Latent Memory for Video World Models</h2>
+            
+            <p class="paper-summary">Video world models use explicit 3D memory to preserve spatial consistency across generated views. However, RGB-space memories store dense scene observations and require rendering and re-encoding to condition generation on a new view. We propose VILM, a voxel-indexed latent memory framework that stores observations in sparse voxels together with their source viewing geometry. Given a target camera, VILM identifies visible memory entries and uses target-conditioned attention to aggregate relevant observations into target-aligned latent features for generation. Reading directly from latent memory avoids RGB rendering and VAE re-encoding. Newly generated latent representations are incorporated into memory to support subsequent generation. VILM compresses stored observations to limit memory growth and reuses visibility information from the same readout to retrieve historical keyframes without a separate rendering pass. The retrieved keyframe latents retain their original spatial layout and complement the target-aligned conditions. Experiments on RealEstate10K and DL3DV show that VILM achieves competitive forward generation quality and improves viewpoint revisiting over the evaluated baselines, while reducing computational and memory overhead.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43557v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Changsong Lei, Sheng Ye, Mengfei Xia, Yuze He, Kairui Wen, Shaocong Wang, Yong-Jin Liu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">What Do Correct Answers Reveal About Multi-Hop Visual Reasoning? A Controlled Benchmark with Verifiable Intermediate States</h2>
+            
+            <p class="paper-summary">Two sequences of visual decisions can lead to the same answer. How often does a model answer correctly despite reporting a wrong intermediate value? We introduce a benchmark of 5,877 questions spanning photographs, Python screenshots and digital circuits. An executable graph lets us test which observations constrain the answer and verify intermediate values in a single response. For programs and circuits, we vary computational depth on a fixed image. We evaluate five models on 1,050 held-out questions. Of 4,406 responses with correct answers on the original images, 372 (8.4%) contain an explicit intermediate error. Final accuracy exceeds 90% on both Python and circuits. Requiring evidence for every specified intermediate value yields full-state accuracies of 92.8% and 79.3%, respectively. In both domains, the gap between final and full-state accuracy grows as questions about the same image become deeper.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43540v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Junhao Zhang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.1500000000000001, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Can Frozen Vision-Language Models Improve Their Own Image Quality Rankings?</h2>
+            
+            <p class="paper-summary">A frozen vision-language model can assess image quality by comparing photographs with descriptions of good and poor quality, yet its scores may overlook quality differences that its visual features capture. Can the model recover this information from its own imperfect predictions? Our insight is to hold scene content constant and let the model rank versions of the same photograph separately for each distortion type. In SC^2, we take the visual feature difference between the highest- and lowest-scoring versions in each group and pool these differences across scenes to refine the scoring direction. Without training, human ratings or pristine references, SC^2 improves mean rank correlation with human judgments across five databases for all eight encoders. Providing the distortion order makes little difference on average, whereas mixing scenes removes over half the calibration gain. Code: https://github.com/xiangjieSui/SC2-IQA.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43536v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Xiangjie Sui, Jiansheng Ruan, Baoliang Chen</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.2000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Does Synthesized Audio Help Action Recognition Beyond Its Predicted Label?</h2>
+            
+            <p class="paper-summary">Pretrained generative models are increasingly used to support robot learning, but a downstream gain does not by itself identify which component of a generation pipeline provides the benefit. We study this attribution problem in a controlled human-action recognition setting. We synthesize audio for every clip of NTU RGB+D 60 with a quality-gated pipeline (Qwen3-VL prompting followed by MMAudio); an RGB+audio recognizer trained on it improves over a reproduced RGB-only baseline on X-Sub and loses accuracy significantly when its audio is removed (McNemar $p<10^{-7}$). However, a waveform-free control that directly provides the action label predicted by the vision-language model during synthesis achieves slightly higher accuracy (95.89% vs. 95.78% on X-Sub; 98.23% vs. 98.18% on X-View) with no statistically significant difference on either protocol ($p=0.43$ and $0.66$), and label smoothing without any audio performs comparably. We release the dataset and propose adaptations of this comparison for evaluating generative priors in robot learning, leaving their policy-level validation to future work.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43522v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Dongsik Yoon, Jongeun Kim, Bogyung Park, Sukyung Kim, Suntae Hwang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.25, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Min-CAM: Minimal Spatially and Spectrally Sufficient Explanations Using Classifier Activation Matching</h2>
+            
+            <p class="paper-summary">Vision models often learn multiple decision rules for a given input, and in many cases their predictions can be sustained by only a very small subset of the available evidence. In this paper, we introduce Min-CAM, a post-hoc framework that formulates explanation generation as a constrained inverse problem: given an observed image and a frozen classifier, it seeks the smallest input-supported evidence that preserves the model's decision and internal computation, while suppressing distracting information. We formulate Min-CAM in two complementary representation domains: the spatial domain, where it identifies minimal sufficient pixel subsets, and the spectral domain, where it identifies minimal sufficient Fourier components. On a balanced 2,000-image subset of ILSVRC2012, Min-CAM retains on average only 3.90% of the spatial evidence and 3.95% of the spectral evidence across the evaluated model categories. Compared with the prior state-of-the-art sufficient-explanation method DD-CAM, spatial Min-CAM reduces retained evidence by 81.5% on average and reduces Average Drop from 0.1278 to 0.0050, a 96.1% reduction. Spectral Min-CAM further reduces Average Drop to 0.0011, a 99.1% reduction, while increasing Average Drop in Deletion from 0.4424 to 0.7779, a 75.8% increase in the necessity-oriented deletion score. We further introduce a joint spectral--spatial formulation that minimizes evidence across both domains simultaneously. On shape--texture cue-conflict images, the joint explanations reveal architecture-dependent sufficient representations, with ViT-B/16 preserving its decisions using substantially less spatial and spectral evidence than ResNet-18 while maintaining comparable or better fidelity. Overall, the results show that minimal sufficient evidence is both representation- and architecture-dependent.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43506v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Pirzada Suhail, Ashish Prasad, Dawar Jyoti Deka, Amit Sethi</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.3, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">PolarityVQA: A Diagnostic Benchmark and Reliability-Aware Protocol for Multi-Object Attribute Binding in Text-to-Image Evaluation</h2>
+            
+            <p class="paper-summary">VQA-based evaluation of text-to-image (T2I) models typically verifies required objects and attributes through positive probes. However, positive-only verification cannot reliably distinguish missing attributes, wrong-owner binding, cross-owner leakage, or VLM judge errors in multi-object prompts. We introduce PolarityVQA, a diagnostic evaluation suite for auditing multi-object attribute binding and VLM judge reliability. PolarityVQA augments positive probes with ownership-violation probes: affirmative-form expected-No questions that test whether a prompt-specified attribute appears on a non-owner object. It then maps probe answers into interpretable diagnostic signatures and routes automatic judgments into ACCEPT, FLAG, or DEFER using reliability signals, including absent-object controls, cross-VLM disagreement, repeatability instability, and target-presence contradictions. We instantiate PolarityVQA as PolarityVQA-Bench, a human-grounded benchmark with 400 prompts, 3,200 generated images, and 4,232 released probe specifications, including 800 prompt-level absent-object controls. We also provide PolarityVQA-Protocol, a label-free audit protocol for new prompt-image sets. On PolarityVQA-Bench, 22.0% of images that pass all positive required probes still contain a human-confirmed ownership violation. Reliability Routing reduces VLM-human diagnostic error from 24.4% to 15.5% at 73.2% ACCEPT coverage.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43493v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jihyun Yu, Mingyeong Song, Jaeyi Sung, Soomin Kim, Wonho Bae, Mingyu Kim, Junhyug Noh</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.35, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Learning to Correct Attention Output for Key-Value Cache Merging</h2>
+            
+            <p class="paper-summary">Merging multiple similar tokens of the key-value (KV) cache into a single slot reduces the memory requirements of large language models and their multimodal counterparts (MLLMs). However, a merged slot represents many tokens, and naively scoring it by its mean key and returning its mean value changes the attention output of the model. Previous work derives exact closed-form corrections of the score and the value when two tokens are merged, but these corrections degrade as more tokens are merged. Starting from these corrections, we improve prior work to better handle multi-token merges. For the score, a small network in each layer adds a learned residual to the closed form, computed from the query, low-order statistics of merged tokens, and a latent code representing the slot's keys. For the value, a slot returns the mean over merged values plus a correction term. This term is a function of the value-key covariance matrix, which is too large to store, and we propose a memory-efficient low-rank approximation of it that a slot can store and update as tokens are merged. On two MLLMs and three long-video question-answering benchmarks, our method is more accurate than every merging and eviction baseline when the cache is reduced to 10% of its size. We further show its effectiveness on LLM benchmarks. Project page: https://metacognitionai.github.io/kv-merge-correction/</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43487v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Yiping Ji, Jiahao Zhang, Anton van den Hengel, Stephen Gould</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.4000000000000001, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">LumiOmini: Spatially-Grounded Interactive Lighting Editing for Indoor Images</h2>
+            
+            <p class="paper-summary">Interactive lighting design requires direct and precise control over the spatial placement and photometric properties of light sources. However, existing image editing methods struggle to translate user-specified lighting adjustments into spatially coherent and consistent changes in scene appearance. We present LumiOmini, a unified framework for spatially grounded, interactive lighting editing from a single indoor image. At its core, LumiOmini employs Multi-Plane Light Irradiance (MPLI), a physically motivated representation that translates light position, color, and intensity into spatially structured illumination fields, providing a unified interface for continuous and compositional lighting control. To establish the correspondence between MPLI and illuminated scene appearance, we jointly train light-conditioned image generation and editing within a shared generative model. We further introduce MPLI-Aware Continuous Control Training, which incorporates consecutive lighting states, MPLI-guided noise initialization, and fixture-region supervision to improve control responsiveness and preserve fixture appearance across successive edits. To support learning and evaluation, we construct Lumi-47K, an indoor relighting dataset comprising paired lighting edits and continuous lighting trajectories, and introduce the Indoor Lighting Control Benchmark (ILCBench), covering both single-image editing and continuous control. Extensive experiments on ILCBench demonstrate the effectiveness of LumiOmini in spatially grounded lighting manipulation, achieving accurate control over light position, color, and intensity while maintaining visual fidelity and consistency across successive lighting adjustments.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43471v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jiahao Niu, Xuankai Zhang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.4500000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Nuisance-Controlled Learning for Robust Cloth-Changing Gait Recognition</h2>
+            
+            <p class="paper-summary">Silhouette-based gait recognition is attractive for long-distance person identification because it suppresses RGB appearance shortcuts such as color, texture, and background. However, silhouettes remain sensitive to nuisance factors such as clothing and viewpoint changes, while standard identity-balanced PK sampling does not explicitly control these nuisance relations within a mini-batch. As a result, same-identity positives and different-identity negatives can provide nuisance-entangled metric supervision. To address this issue, we propose a nuisance-controlled learning framework for robust cloth-changing gait recognition. Our method combines a Nuisance-Controlled Block (NCB) Sampler that constructs shared-viewpoint nuisance-condition blocks, Part-wise Gated Feature Correction (PGFC) that selectively corrects nuisance-sensitive part-wise embeddings, and View-Matched Top-k Negative Mining that selects hard negatives under matched viewpoints in the corrected metric space. On CCPG, our method improves DeepGaitV2 from 83.0% to 86.8% under the gait protocol and from 93.9% to 95.6% under the ReID protocol, together with consistent gains in mAP and mINP. Additional experiments on CASIA-B* and SUSTech1K show consistent improvements across datasets, while robustness analyses indicate that the nuisance relations required during training can also be approximated when manual nuisance annotations are incomplete or unavailable.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43444v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Egene Chung, Jeongin Kim, Mingyeong Song, Jaeyi Sung, Eunji Jung, Taeyong Lee, Junhyug Noh</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.5, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">GRPO-MMS: A Cross-Generator Benchmark and Multi-Granularity Reward Learning for Multimodal Scam Detection</h2>
+            
+            <p class="paper-summary">Scammers can hide deceptive instructions in images that text-only detectors overlook. We propose GRPO-MMS (GRPO for MultiModal Scam Detection), a framework that combines Group Relative Policy Optimization (GRPO) with a composite reward to detect scams from text, images, or both. We construct MMS-VQA, a multimodal fraud dataset containing 2,086 visual question answering (VQA) instances across eight categories and three input modalities. The test set uses synthetic images from a generator held out during training. The composite reward combines output-format, authenticity, and scene rewards. The scene reward provides auxiliary supervision for classifying fraud types alongside the binary authenticity objective. GRPO improves eight-class accuracy by 31.36 percentage points over the base Qwen2.5-VL-3B model on the full test set. With combined image and text inputs, the trained Qwen2.5-VL-7B model achieves an eight-class macro-averaged F1 score of 66.27%, an improvement of 21.39 percentage points over its base model. In the scene-reward ablation, a weight of 0.05 yields 81.50% eight-class accuracy. These results show the complementary value of images and text for fraud detection and the benefit of auxiliary fraud-type supervision.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43436v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Zhengchao Huang, Wenjing Duan, Jiaran Li, Zhehan Kan, Wenming Yang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.55, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">GeoBridge: Geo-Registration between Ground and Aerial Images via Generative View Bridging</h2>
+            
+            <p class="paper-summary">Estimating camera poses across aerial and ground viewpoints is a fundamental problem for robot localization and mapping in large-scale environments, where globally referenced aerial imagery and robot-centric ground observations provide complementary views of the same scene. Existing localization and registration methods often fail in this setting due to the extreme discrepancies in viewpoint, scale, appearance, and field-of-view between aerial and ground imagery. In this paper, we present GeoBridge, a framework that bridges the aerial-and-ground domain gap through geometry-consistent virtual view synthesis. Instead of directly matching aerial and ground images, GeoBridge first reconstructs a globally consistent aerial scene and synthesizes ground-level virtual views that inherit accurate world-scale geometry. This formulation converts the challenging cross-view matching problem into a more tractable same-view registration task. To achieve robust localization in large-scale urban environments, we further introduce a hierarchical multi-stage retrieval pipeline that progressively filters candidate virtual views through feature retrieval, correspondence verification, and spatial consistency checking. We then lift dense correspondences between real and virtual views into 3D and recover a global similarity transformation through robust geometric alignment. Extensive experiments on both synthetic and real-world datasets demonstrate that GeoBridge consistently outperforms state-of-the-art image-based localization, structure-based localization, and 3D registration methods, providing accurate alignment between robot-centric ground observations and globally referenced aerial reconstructions.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43419v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Luo Wang, Miaomiao Liu, Jingyi Yu, Yujiao Shi</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.6, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Structure-Constrained Low-Rank Temporal Modeling for Efficient 4D Reconstruction</h2>
+            
+            <p class="paper-summary">Feed-forward 4D reconstruction models infer scene geometry and motion from video in a single pass, yet evaluating trajectory fields densely across pixels and timestamps remains computationally expensive. We present SCLR, a training-free, plug-and-play framework for Structure-Constrained Low-Rank Temporal Reconstruction in frozen feed-forward 4D models. SCLR first applies Query Support Aware Exact Computation (QSE) to evaluate the trajectory decoder only at queried pixels while preserving the dense output layout. It then uses Chebyshev Temporal Rank Reduction (CTR) to compute exact projected coefficients at sparse anchors using DTSH's channel-wise linearity, and reconstructs intermediate timestamps with piecewise-linear interpolation. Finally, Geometry Preserving SE(3) Temporal Reconstruction (GSR) interpolates anchor poses on SE(3) and maps them back to 3D point trajectories. Experiments across multiple datasets show that SCLR reduces inference time and memory while maintaining reconstruction quality; SE(3) temporal-anchor reconstruction also transfers to other feed-forward 4D models.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43412v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Guangli Hu, Yayun Xiao</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.6500000000000001, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Human-Scene Graph: Agentic Body-Aware Spatial Reasoning</h2>
+            
+            <p class="paper-summary">AI-glasses assistants and robots must understand how articulated bodies relate to their surroundings over time. Existing work studies scene geometry and human motion largely in isolation. Their joint metric relationships over time remain insufficiently evaluated. We introduce Human-Scene QA 5K, the first benchmark for body-aware metric spatial reasoning from real long-term videos. It covers static geometry, dynamic body-scene relations, and specified geometric edits of people and objects. Reference answers come from ground-truth annotations, and predictions are scored deterministically with numerical tolerances rather than by an LLM judge. We propose Human-Scene Graph (HSG), a persistent metric memory of objects and articulated bodies that a frozen vision-language model (VLM) queries through geometric tools. HSG substantially improves every evaluated VLM without fine-tuning or adaptation, raising accuracy for GPT-5.6 Luna from 20.2% with frame retrieval to 30.0%. Compression keeps HSG compact as recording duration grows, while preserving most of its reasoning accuracy. Ground-truth ablations identify perception and object grounding as major performance bottlenecks. The benchmark establishes a testbed for metric human-scene reasoning, and HSG strengthens frozen VLMs' performance on it. The benchmark is available on https://mirapurkrabek.github.io/human-scene-graph/ .</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43410v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Miroslav Purkrabek, Shihao Wu, Xuepeng Shi, Marco Manfredi</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.7000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Radon partitions and chiral reconstructions: when do images of $d+2$ points come from a real scene?</h2>
+            
+            <p class="paper-summary">When do several images of $d+2$ corresponding points in $\mathbb{R}^d$ admit a chiral reconstruction, one in which every point lies in front of every camera and all cameras have the handedness of physical cameras? A pinhole camera maps convex combinations of points in front of it to convex combinations of their images, so generic images of a real scene must share a Radon partition. We prove that, for any number of views, sharing a Radon partition is necessary and sufficient for a reconstruction with positive depths. A shared Radon partition, however, does not control the handedness of the cameras. For two or three generic views, uncalibrated cameras can always be chosen to have the same handedness, so a shared Radon partition is necessary and sufficient for a chiral reconstruction. For four views this fails, and the chirotopes of the four images do not even determine whether a chiral reconstruction exists.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43391v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Michael Werman</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.75, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">DRF: Deterministic Residual Flow for Few-Step Pansharpening</h2>
+            
+            <p class="paper-summary">Diffusion models deliver impressive pansharpening quality but remain limited by long stochastic sampling, and existing accelerators (DDIM-style solvers, residual-shifting schemes) degrade sharply once the step budget becomes small. Because pansharpening is strongly constrained by the PAN geometry with a near-unique solution, it need not explore a multimodal image manifold or inherit the step cost of unconstrained generation. We propose the Deterministic Residual Flow (DRF), a single-stage framework that decouples what to transport from how to transport it. In image space, transport reduces to a single deterministic addition of the global residual field. In residual space, rather than regressing this field directly (which converges to a blurry mean under sensor noise and misregistration), we estimate it with a lightweight stochastic diffusion prior acting as a frequency-aware regularizer. Because the task is strongly constrained by the PAN geometry, the prior needs little exploration: a single sampling step suffices, with no multi-stage reflow or distillation. We trace this efficiency to a geometric property we measure directly: the anchored residual transport follows an almost perfectly straight path (per-step turning angle ${\sim}0.02^\circ$, path-to-chord ratio $1.00$), and a paired comparison on 20 WorldView-3 scenes shows that reducing the sampling budget from 500 steps to one changes mean SAM from $2.7180$ to $2.7183$ (mean paired increase $3.3\times10^{-4}$, Wilcoxon signed-rank test $p<0.001$). The resulting single-step pipeline (NFE = 1) runs in ${\sim}0.07$ s. Across WorldView-3, GaoFen-2, and QuickBird, DRF sets new state-of-the-art reduced-resolution fidelity and stays competitive at full resolution in one network evaluation, outperforming one-step OTFM.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43352v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Shiqi Cao, Shangqi Deng, Liang-Jian Deng</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.8, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Context Before Aggregation: Spatially Aligned Conditioning for Ultra-High-Resolution Object Detection</h2>
+            
+            <p class="paper-summary">Sparse global-local detectors improve the efficiency of ultra-high-resolution (UHR) object detection by allocating high-resolution computation to a limited number of informative regions. However, global observations are primarily used for region selection and downstream decoding, leaving local features to be constructed without spatially corresponding scene context before multi-scale aggregation. We refer to this limitation as the pre-aggregation representation bottleneck. To address this bottleneck, we propose SAC-UHR, a simple and effective framework that incorporates spatially aligned scene context into local feature construction before multi-scale aggregation. Specifically, SAC-UHR maps global features to the coordinate system of each selected patch and decomposes local features into a smoothed structural representation and a local reconstruction residual. An asymmetric semantic-detail interaction mechanism conditions the structural representation on aligned global context while independently refining fine-grained details using local information alone. The resulting features are subsequently aggregated for query-based global-local detection. Experiments on SODA-A and STAR demonstrate that SAC-UHR improves $\mathrm{AP}_{50}$ over the sparse global-local baseline by 3.7 and 1.9 percentage points, respectively, while maintaining competitive inference efficiency. Ablation studies further support the effectiveness of pre-aggregation conditioning and asymmetric interaction between structure and detail. Additional experiments with Cascade R-CNN equipped with HS-FPN demonstrate the applicability of the proposed conditioning mechanism to a two-stage detection architecture under both exhaustive sliding-window detection and sparse patch selection.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43347v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Changbai Li, Sirui Li, Wenjie Cong, Yizhen Wang, Linruo Wang, Yating Ren, Shuwei Shao, Linlin Yang, Hanlin Chen, Baochang Zhang, Huobin Tan</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.85, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Source-Free Adaptive Gaze Estimation by Uncertainty Reduction</h2>
+            
+            <p class="paper-summary">Gaze estimation across domains has been explored recently because the training data are usually collected under controlled conditions while the trained gaze estimators are used in nature and diverse environments. However, due to privacy and efficiency concerns, simultaneous access to annotated source data and to-be-predicted target data can be challenging. In light of this, we present an unsupervised source-free domain adaptation approach for gaze estimation, which adapts a source-trained gaze estimator to unlabeled target domains without source data. We propose the Uncertainty Reduction Gaze Adaptation (UnReGA) framework, which achieves adaptation by reducing both sample and model uncertainty. Sample uncertainty is mitigated by enhancing image quality and making them gaze-estimation-friendly, whereas model uncertainty is reduced by minimizing prediction variance on the same inputs. Extensive experiments are conducted on six cross-domain tasks, demonstrating the effectiveness of UnReGA and its components. Results show that UnReGA outperforms other state-of-the-art cross-domain gaze estimation methods under both protocols, with and without source data. The code is available at https://github.com/caixin1998/UnReGA.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43340v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Xin Cai, Jiabei Zeng, Shiguang Shan, Xilin Chen</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.9000000000000001, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">ResKV-Tree: Residual KV-Caching Tree For Streaming Video Understanding</h2>
+            
+            <p class="paper-summary">Streaming video understanding requires storing historical evidence for questions that are unknown when frames arrive, making it essential to reduce memory redundancy while preserving potentially useful details. Existing methods rely on granularity-agnostic storage that compresses all evidence uniformly, making it difficult to preserve information at different granularities. To address this, we propose Residual KV-Caching Tree (ResKV-Tree), a hierarchical KV-caching structure for effective and efficient evidence retrieval. During the construction of ResKV-Tree, we select nodes to merge based on semantic similarity, temporal proximity, and evidence saliency, then apply KV non-maximum suppression (KV-NMS) to remove redundant KV pairs using key-based saliency estimation and value-based redundancy suppression. To form the hierarchical structure, we recursively promote salient KV pairs to parent nodes and keep residual ones in children. During question answering, best-first search is employed to explore hierarchical paths starting from the roots and efficiently retrieve relevant evidence at different granularities. Extensive evaluations on two streaming and three offline video understanding benchmarks demonstrate the superiority of ResKV-Tree over baselines and recent methods across three different backbones. Our code is available at https://github.com/qizhongtan/ResKV-Tree.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43334v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Qizhong Tan, Zhuotao Tian, Jun Yu, Guangming Lu, Wenjie Pei</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 1.9500000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Curves, Not Points: Compact Structured Curve Approximation for Engagement Dynamics</h2>
+            
+            <p class="paper-summary">Predicting complete video-engagement trajectories requires choosing an appropriate representation, ranging from independent pointwise neural networks to time-series models. We show that structured curves whose coordinates are learned from evolving video representations outperform these alternatives by combining the geometric structure of engagement trajectories with the predictive power of neural networks. Our framework selects parameterized curve families and jointly optimizes their composition. We model audience occupancy of videos by combining cumulative joining and exiting curves, with a causal GRU predicting exit-curve coordinates from evolving video representations. Our structured representation outperforms pointwise neural networks, shared along-curve predictors, and established time-series and event-time methods. We further demonstrate its effectiveness in online prediction and session-union occupancy settings, and its robustness to cross-audience transfer through watch-style conditioning. Together, these results establish structured curves as an accurate, flexible, and transferable representation of video engagement.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43323v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Ashish Kumar, Vasu Sharma, Gang Tan</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Scene-SSM: A World-Anchored State Space Memory for Streaming LiDAR Semantic Segmentation</h2>
+            
+            <p class="paper-summary">LiDAR semantic segmentation networks usually label each scan independently, even though a vehicle observes the same scene many times as it drives. This independence is most harmful in distant and occluded regions, where a single scan contains only a few points. We present Scene-SSM, a lightweight memory that turns a frozen single-scan segmentation network into a streaming one. Scene-SSM maintains a sparse grid of state tokens anchored in world coordinates at five resolutions. For each incoming scan, every point first retrieves information from the stored cells around it through local attention, and the retrieved feature is added to the backbone feature through a zero-initialized residual. Only then is the scan written into the memory, where each cell updates its state with a gated linear recurrence. Because reading precedes writing and the residual starts at zero, the network with an empty memory is exactly the original backbone, so every improvement can be attributed to the memory. With only 0.21 M trainable parameters and 6.9 ms of additional latency per frame, Scene-SSM improves a frozen PTv3 from 67.35 to 70.83 mIoU on SemanticKITTI validation under a strict streaming protocol, and by 12.47 mIoU beyond 40 m. A controlled study of 14 design variants further shows that the gain comes mainly from accumulating evidence at the same locations over time, and that an update gate aware of the stored state is the key ingredient.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43317v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Sheng-Wei Chan, Hsin-Jui Pan, Chun-Po Shen, Chia-Min Lin, Yung-Che Wang, Jen-Shiun Chiang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.0500000000000003, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Does Visual Feedback Correct the Referent or Refine the Box? Matched Tests of Second-Pass Grounding in Vision-Language Models</h2>
+            
+            <p class="paper-summary">Does seeing its first bounding box prompt a model to change objects or refine the box? We test five multimodal models on Talk2Car and use RefCOCOg for transfer and contrastive tests. Coordinate conventions alone change accuracy by up to 70 percentage points. We cache the first answer and vary visual evidence on matched second turns. For Gemini 3 Flash on Talk2Car, showing its own box or a clean image yields equivalent accuracy within the preregistered margin of two percentage points. Yet the conditions fix different examples. Where two model judges agree, most Gemini fixes involve a change of referent. GPT 5.1 gains 1.4 points on average across four validation runs with pixel coordinates and 6.6 points in one run with normalized coordinates. Most audited fixes with pixel coordinates adjust the box around the same object. A fixed dilation explains part of the gain. Accuracy alone cannot identify what changed.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43296v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Yingxin Jia, Wenxin Yang, Hui Geng, Shanshan Wang, Jiaxuan Luo</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Feedforward Video Foundation Models Bind Objects but Do Not Maintain Them Under Occlusion</h2>
+            
+            <p class="paper-summary">When an object disappears behind an occluder, do video models continue to represent it in their predictions? We distinguish object binding, measured by how selectively a model uses an object's past to predict its future, from maintenance, measured by what the model predicts at the object's hidden location. We remove one object's early tokens from the model's context and measure the resulting prediction errors for each object. Both V-JEPA2 and CogVideoX show strong binding. Yet in our pilot scenes, none of five video foundation models predicts features significantly more similar to the hidden object than to the occluder at the hidden location. In a larger evaluation, V-JEPA2-H shows a positive contrast, but the contrast is equally strong when we erase the object from the video. VideoSAUR, which maintains a recurrent state for each object, scores higher than V-JEPA2-L on 59 of 62 shared clips. Fine-tuning V-JEPA2 for occlusion completion improves occluded-object identification from 36.9% to 52.2% after eight epochs. However, across three model scales, 90-97% of the gain in feature similarity to the hidden object also occurs when that object was never present. These results show that the tested feedforward models can use object-specific history for prediction while relying little on that history to fill occluded regions.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43294v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jiachen Zhu, Yi-Wen Chao, Zhengyu Shao, Xiaolou Li, Xuan Liang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.15, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">TopoAtom: Query-Conditioned Semantic Atomization for Zero-Shot Video Temporal Grounding</h2>
+            
+            <p class="paper-summary">Zero-shot video temporal grounding (ZS-VTG) increasingly leverages frozen multimodal models to localize natural-language queries without task-specific training. Yet existing approaches largely build localization upon predefined temporal primitives, such as uniformly sampled frames or fixed-length clips, and subsequently measure their relevance to the query. Such fixed granularity overlooks a fundamental property of videos: semantics are structurally organized rather than uniformly distributed along the timeline. We introduce TopoAtom, a training-free framework that replaces predefined temporal primitives with adaptively discovered, query-conditioned semantic atoms. Based on pairwise clip distances, we build an $H_0$-inspired connectivity filtration, whose component-merging process is compactly represented by a minimum spanning tree and its induced single-linkage hierarchy. Starting from the whole video, TopoAtom traverses this hierarchy top-down and recursively splits a component only when a finer descendant exhibits stronger query correspondence; otherwise, the component is retained as a semantic atom. These adaptive semantic atoms provide a structure-aware foundation for candidate generation. We further calibrate each candidate using a topology-derived persistence score, moving beyond sole reliance on query relevance by explicitly incorporating inherent connectivity and compactness. Experiments on Charades-STA, ActivityNet-Captions, and QVHighlights consistently demonstrate the effectiveness of TopoAtom.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43289v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Zezhong Lv, Bing Su, Jun Zhang, Guangyue Niu, Jian Zhao, Limei Song</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.2, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Subject-Consistent Multi-Shot Video Generation via Condition Selection</h2>
+            
+            <p class="paper-summary">Autoregressive video generation has shown strong potential for long-form synthesis by propagating visual context across segments, improving temporal coherence and subject consistency. Yet inherited conditioning may also make generation overly conservative, weakening its responsiveness to shot-specific prompts in multi-shot videos. This creates a fundamental trade-off between subject consistency and shot-level prompt responsiveness. To address this challenge, we propose CondiShot, a lightweight test-time condition selection framework for subject-consistent multi-shot video generation. CondiShot keeps the autoregressive video generator frozen and learns a lightweight policy to select among reference-derived and history-derived visual conditions, including the reference image embedding, the reference image latent, and historical latents from previous frames. The selector retains conditions useful for subject preservation while suppressing inherited conditions that conflict with the current prompt. To supervise policy learning, we introduce a confidence-aware multi-dimensional reward that decomposes generation quality into person presence, subject consistency, scene alignment, and action correctness, yielding distinct feedback for different failure modes. We further propose a dual-channel adaptation strategy that separates condition-selection learning from stochastic initialization management. The selection channel derives the policy-gradient signal from same-initialization mask comparisons, whereas the initialization channel uses average rewards under a shared mask set to maintain a dynamic initialization pool for final generation. Experiments demonstrate improved shot-level prompt alignment while preserving subject consistency, without fine-tuning the underlying video generator.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43285v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Kaixin Shen, Ruijie Quan, Jun Xiao, Yi Yang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.25, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Q-Dual: Decoupled Fast-Slow Visual Reinforcement Learning for Image Quality Assessment</h2>
+            
+            <p class="paper-summary">In recent years, blind image quality assessment (BIQA) based on multimodal large language models (MLLMs) has attracted increasing attention. However, existing MLLM-based BIQA paradigms face a trade-off between visual perception and explicit reasoning: forcing explicit reasoning before scoring can induce verbal overshadowing on natural images, whereas direct scoring lacks degradation grounding for out-of-distribution distortions. To address this problem, we propose \textbf{Q-Dual}, a decoupled fast-slow reinforcement learning framework for BIQA. Specifically, a fast pathway directly predicts a holistic quality score, while a slow pathway diagnoses the distortion type and severity, describes the visual evidence, and then gives its own score. The two pathways share the same vision-language backbone but are optimized independently, so that explicit reasoning can strengthen visual perception without interfering with intuitive scoring. Experimental results on five benchmarks show that, by fine-tuning less than 3\% of the parameters, Q-Dual achieves performance comparable to fully fine-tuned MLLM-based methods.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43271v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Long Tang, Guoquan Zheng, Jie Hao, Yucheng Zhu, Huiyu Duan, Liang Yuan, Guangtao Zhai</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.3000000000000003, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Restoring Weather-Degraded and Compressed Images via DCT-Aligned Diffusion and Spectral Quantization</h2>
+            
+            <p class="paper-summary">Adverse weather severely degrades image quality, and edge vision systems further compress imagery to meet bandwidth limits; reliably restoring heavily compressed \& weather-degraded images is therefore essential. Existing methods lack a unified treatment of weather-induced degradation and JPEG artifacts, limiting real-world applicability. To address this, we present DCT-Aligned Spectral Quantization Diffusion, termed \textbf{DCT-SQDiff}, a single-stage, Discrete Cosine Transform (DCT) aligned framework that jointly restores images under adverse visibility and low bitrates. Concretely, we propose a DCT Coefficient Adapter (DCA) that maps blockwise DCT coefficients into multi-band spectral priors and injects them as conditional modulation into the diffusion backbone, allowing band-aware, localized detail restoration exactly where content has been suppressed. To further counter compression-induced frequency-selective attenuation, we design a Differentiable 8$\times$8 Spectral Quantizer (SQ-8), which assigns a learnable positive gain to each DCT mode and acts as a soft, content-adaptive dequantizer that preconditions and compensates mid/high-frequency components. Extensive experiments and ablations across multiple compression levels and adverse weather types show that DCT-SQDiff achieves state-of-the-art performance in both distortion metrics and perceptual quality.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43264v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Wenxuan Fang, Chao Wang, Ziqi Gu, Jiangwei Weng, Junkai Fan, Jian Yang, Jun Li</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.35, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">You Cannot Distill What You Cannot See: Fast Pre-LLM Visual Token Routing for Multimodal LLMs</h2>
+            
+            <p class="paper-summary">Visual token pruning reduces prefill cost in multimodal large language models yet often impairs fine-grained reading. Our controlled diagnostics identify the loss of visual evidence during pruning as a major bottleneck. In output-level on-policy distillation, full-view supervision improves reading accuracy over same-view supervision but increases object hallucinations when the student's pruned input is held fixed. We introduce ForeRoute, a lightweight pre-LLM router that shifts full-view supervision upstream to visual token selection. With the backbone frozen, we train the router offline by distilling middle-layer attention from questions and reference answers, eliminating the need for online rollouts. At inference, given only the image and question, the router fuses predicted relevance with visual saliency for parallel top-K selection and local merging. Across three MLLMs at 35% retention, ForeRoute retains 96.5%-98.8% of unpruned VQA performance, outperforming other pre-LLM pruners on average and data-matched output distillation on reading tasks. On a single RTX 4090, median compression time remains below 12.9 ms on benchmark inputs, and ForeRoute achieves up to a 3.54x speedup in time to first token at 20% retention. Source code will be released.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43259v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Xinqing Li, Shuhao Kang, Tianzhi Zhu, Le Zhang, Ming-Ming Cheng, Yun Liu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.4000000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Use, Fuse, but Reduce: Low-Parametric Range-Doppler and Range-Angle Feature Fusion for mmWave Hand Gesture Recognition</h2>
+            
+            <p class="paper-summary">Millimeter-wave (mmWave) radar-based hand gesture recognition (HGR) is increasingly used for human--computer interaction (HCI), creating a need for models that provide high discriminative capability with low computational complexity for deployment on resource-constrained edge devices. However, Range--Doppler Images (RDIs) primarily encode motion information and do not explicitly represent the angular orientation of hand movements, causing fine-grained micro-gestures to exhibit similar range--Doppler signatures. To address this limitation, we propose the Lightweight Fused Range--Angle--Doppler Network (L-FRADNet), a dual-stream 3D-CNN that jointly exploits spatial information from Range--Angle Images (RAIs) and motion information from RDIs. The two streams employ lightweight domain-specific backbones based on channel tensorization and depthwise (2+1)D convolutions, followed by a Multi-scale Efficient Channel Attention (MSECA) module and a lightweight Gesture Modeling Network (GMN) for multi-scale temporal modeling. ArcFace loss is employed during training to improve feature discriminability by promoting intra-class compactness and inter-class separation. Experiments on the Soli and TinyRadar benchmark datasets demonstrate that L-FRADNet achieves superior recognition accuracy compared with existing single-modality and dual-modality methods while maintaining a compact model size. We further evaluate its generalization using cross-user, cross-session, and cross-radar protocols, and investigate its robustness under receiver-occlusion conditions. The complete fusion model contains only 1.40 million parameters and occupies 16.50 MB, yielding up to a 97\% reduction in model size relative to state-of-the-art (SOTA) models.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43256v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Gaurav Jaswal, Aman Verma, Shivraj Bhalekar, Seshan Srirangarajan, Sumantra Dutta Roy</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.45, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Mind the Covariance: Symmetric Positive Definite Manifold Recovery for Dataset Distillation</h2>
+            
+            <p class="paper-summary">Decoupled dataset distillation improves scalability with frozen-teacher recovery, yet existing objectives mainly rely on BatchNorm (BN) statistics that aggregate training data into global channel-wise moments. We identify that such marginal recovery signal induces a \emph{Covariance Marginalization Effect} because it discards three types of covariance information: class-wise covariance centers, cross-channel interactions, and intra-class coverage. As a result, recovered images can match BN targets while losing class-wise structure and diversity. To address this issue, we propose Symmetric Positive Definite Manifold Recovery (SPDMR), a manifold-aware decoupled distillation framework that recovers synthetic data by modeling covariances of teacher responses on the SPD manifold. SPDMR first initializes recovery from representative covariance neighborhoods. It then aligns class-wise covariance centers with a log-Euclidean recovery objective. Moreover, tangent-spread matching preserves the real intra-class distribution around those centers, supplying class-aware covariance cues absent from BN-only recovery. Across widely used benchmarks, SPDMR consistently improves over representative decoupled baselines in our main comparison, with a 2.3-point average gain over the runner-up. To our knowledge, SPDMR first introduces SPD manifold into dataset distillation, improving the fidelity and transferability of distilled data in practical applications.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43246v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jingxian Zhang, Muquan Li, Yan Zhang, Jiakai Li, Tao Tian, Dongyang Zhang, Shiwei Zhang, Ke Qin</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.5, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Rethinking Forward Noising: Calibrating Perturbation Directions for Training-Free Diffusion-Based Dataset Distillation</h2>
+            
+            <p class="paper-summary">Training-free diffusion-based dataset distillation reuses pretrained diffusion priors, which enables the efficient synthesis of compact datasets and avoids costly dataset-specific generator adaptation. However, existing methods mainly refine initialization or reverse-denoising guidance while overlooking the forward noising process. In this paper, we propose FoNC, a lightweight Forward Noising Calibration framework that explicitly calibrates perturbation directions during forward noising. We first introduce latent-centroid anchoring (LCA), which selects cluster-centered real latents as reliable and representative clean anchors. Targeted perturbation alignment (TPA) then injects a conservative class-consistent direction into Gaussian noise while preserving its original scale. Finally, we use preview-guided block filtering (PBF) to retain reliable calibrated candidates and revert unsafe ones to isotropic noising under anchor-reliability and class-block-diversity constraints. Across ImageNette, ImageWoof, and ImageNet-100, integrating FoNC into three representative reverse-denoising baselines yields average Top-1 accuracy gains of 2.4, 1.8, and 1.7 percentage points, respectively, achieving state-of-the-art performance among training-free diffusion methods. To our knowledge, FoNC is the first diffusion-based dataset distillation method to explicitly calibrate the forward noising process.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43245v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Yan Zhang, Muquan Li, Jingxian Zhang, Yizhuo Ma, Dongyang Zhang, Shiwei Zhang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.5500000000000003, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Relative-Margin Reward for Candidate-set Ranking in Text-to-Image Generation</h2>
+            
+            <p class="paper-summary">Text-to-image models generate multiple candidates per prompt, and reward models are used to select among or rank them. Although benchmarks with human preferences over multiple images exist, reward model evaluation still centers largely on pairwise accuracy. Whether this metric adequately reflects a model's ability to recover human rankings over entire candidate sets remains underexplored. We introduce Rank-Bench, a benchmark that recasts reward-model evaluation as tie-aware ranking over candidate sets, comprising 902 rankings over 6,236 images across 11 diagnostic dimensions. Rank-Bench reveals that comparable pairwise accuracy does not imply comparable set-level ranking agreement. We propose MarginRM, a relative-margin reward model trained to predict criterion-level signed ordinal margins and explanations under prompt-specific rubrics. At inference, it scores each candidate relative to a shared anchor under a common rubric, yielding a ranking over the full candidate set. Under all-pairs evaluation on Rank-Bench, MarginRM achieves 61.07% stable accuracy and a Kendall's $τ_b$ of 0.519, compared with 54.47% and 0.487 for the strongest baseline. Single-anchor inference yields a $τ_b$ of 0.485 using only 27.93% of the all-pairs comparison budget. As the reward for GRPO post-training of FLUX.1-dev, it improves GenEval from 63.72 to 72.61 and T2I-CompBench from 49.22 to 54.38, while producing rankings through shared-anchor comparisons without exhaustive pairwise evaluation.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43233v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jianqun Zhou, Zhehan You, Zhenhao Wang, Jinhui Zhao, Wei Deng, Xian Hu, Daiguo Zhou, Yu Wu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.6, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">OneReal: Real-Anchored Supervision for Generalizable AI-Generated Image Detection</h2>
+            
+            <p class="paper-summary">Detecting AI-generated images in the wild requires generalization across unseen generators and diverse image-processing conditions. However, real and fake training collections often differ in content, source, and processing history, allowing detectors to exploit collection-specific cues rather than transferable formation evidence. We propose OneReal, a real-anchored supervision strategy that assigns real-preserving roles to each original image and its blurred view, and artifact-bearing roles to its SD2.1-VAE reconstruction and blurred reconstruction, so both classes share source content and blur coverage while the label change follows the reconstruction path. Label-symmetric random rotations add orientation coverage to this quartet. The resulting image--label pairs train rank-8 low-rank adaptation (LoRA) adapters and a linear head on a frozen DINOv3-H+/16 backbone using standard cross-entropy, with single-image inference. Using 7,000 real-image anchors, OneReal achieves 96.32\% accuracy and 98.48\% average precision across six benchmark families, and 94.79\% and 97.50\%, respectively, on four challenging open-scene and social-media benchmarks, demonstrating transfer from a compact real-anchored training set.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43231v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Haoen Feng, Kailing Zeng, Yixuan Guo, Sihao Yang, Siyuan Yin, JunXi Li, Yiming Lin, Bin Zhou, Renzhang Chen, Quanlong Guan</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.6500000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Auto-6DPose: Zero-Shot Object Pose Estimation across Views and Modalities</h2>
+            
+            <p class="paper-summary">Zero-shot 6D object pose estimation is commonly split across separate systems tailored to RGB or RGB-D sensing, fixed camera setups, and low-resolution crops. Beyond this fragmentation lies a core correspondence trade-off: focusing search on top local peaks enables subpixel localization, yet discards weaker matches that are the only ones globally consistent in 3D under clutter or occlusion. We present Auto-6DPose, a single 853M-parameter estimator that handles RGB, grayscale, and RGB-D inputs, operates from one view to eight calibrated views or unregistered static scenes, and natively supports crop sizes from 256$\times$256 to 1024$\times$1024 without object-specific training. Over the same bidirectional 2D-3D correspondences, a dual-branch 128-slot search pairs 64 learned peak queries with 64 geometric groups sampled from the unpruned coarse distributions, followed by render-and-refine verification and gated alignment. Trained on over one million procedural CAD models and real scenes, Auto-6DPose sets a new state of the art on all four BOP-Classic-Core leaderboards, reaching 92.2% AP and 89.4% AR on RGB-D and 80.1% AP and 78.1% AR on RGB. It likewise ranks first under default detections and transfers zero-shot to BOP-Industrial RGB-D at 81.4% AP. Our implementation is available at https://github.com/ShouzhiZhao/Auto-6DPose.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43193v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Shouzhi Zhao, Cong Wang, Haoqiang Fan</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.7, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">RFlash: Fast and Effective Visual Rewards via Parallel Question Answering</h2>
+            
+            <p class="paper-summary">Reward models (RMs) based on vision-language models (VLMs) effectively evaluate the real-world plausibility of generated images via multi-step question answering or Chain-of-Thought reasoning, yet producing discrete text step by step leads to high latency, scoring instability, weak guidance, and a lack of direct image gradients in online diffusion reinforcement learning (RL). To address these limitations, we introduce RFlash, a visual reward model that answers all evaluation questions in a single forward pass without generating any text. RFlash learns from rationales during training to retain reasoning ability, while omitting text generation at test time, and pairs learnable query tokens with conditional heads to progressively predict all answers. With single-pass inference and continuous expected rewards, RFlash eliminates re-run fluctuations and provides fine-grained within-group guidance, accelerating evaluation by $8.6\times$ while achieving $91.76\%$ violation recall and stronger correlation with human judgments than its multi-step teacher. In online diffusion RL, RFlash speeds up training by $2.73\times$, yields faster reward gains without extra reward hacking in group-based optimization, and enables direct pixel-gradient backpropagation, achieving higher rewards with lower FID drift.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43191v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Fukang Li, Kaibo Wang, Yihong Luo, Yang Xiang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.75, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">CASAGE: Cell-Adaptive Spatial Aggregation for Single-Cell Gene Expression Prediction from Histology</h2>
+            
+            <p class="paper-summary">Predicting single-cell gene expression from H&E-stained histological images offers a way to study cellular heterogeneity within its spatial tissue context. Existing methods often extract cell features using predefined sampling locations or cell-centered crops, which may not fully capture variations in cell morphology and surrounding tissue context. Moreover, conventional pointwise regression supervises individual expression values but does not explicitly preserve relative expression differences among cells within the same tissue region. To address these limitations, we propose Cell-Adaptive Spatial Aggregation for Gene Expression prediction (CASAGE). It learns cell-specific sampling locations and aggregation weights to select and combine relevant morphological features. A Relative Expression Preservation (REP) loss explicitly supervises within-tile expression differences. Global Expression Supervision (GES) complements cell-level supervision for single-cell prediction by modeling each gene's prevalence within a tile and its mean expression among expressing cells and across all cells. We train CASAGE on 5.86 million cells in H&E images with Xenium measurements and evaluate it on approximately three million cells from testing images across 12 organs. Compared with the state-of-the-art model CELLO, CASAGE achieves relative improvements of 19.33% and 32.72% in mean gene-wise Pearson correlation in the in-distribution and out-of-distribution settings, respectively. Code is available at https://github.com/lanfz2000/CASAGE.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43165v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Lanfeng Zhong, Xiangyu Sun, Lantian Zhang, Guixuan Xu, Rongzhao Zhang, Jie Xu, Shaoting Zhang, Guotai Wang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.8000000000000003, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">GeoCell: Cell Counting with Per-Cell Reliability from a Single Offset Field</h2>
+            
+            <p class="paper-summary">Automated cell counting reports totals and locations but rarely says which detections can be trusted. We present GeoCell, which learns one two-channel offset field from approximate point annotations, decodes cell locations and the count from where the vectors converge, and reads a reliability score for every detected cell from the geometry of the same field. It needs no second network, ensemble, or repeated forward pass: a small logistic model, fitted on validation data, maps vote convergence and basin shape to the probability that a detection matches a reference annotation. On 120 retinal ganglion cell (RGC) images from five unseen mice, GeoCell reaches a counting error of 6.09% and localization F1 of 0.888. The field-based score identifies unmatched detections with an AUROC of 0.818, compared with 0.764 for vote-peak height and 0.791 for eight-pass test-time augmentation, which takes about four times as long per image. The score is also well calibrated (expected calibration error 0.009), and among the 2% most doubtful detections, 72% are unmatched, against 28% when ranked by peak height. Used as the detection filter, it raises F1 from 0.888 to 0.916 at a similar observed counting error. In a separate mask-assisted model for DSB2018 nuclei, the same features reach an AUROC of 0.918, versus 0.719 for peak height and 0.866 for eight-pass test-time augmentation. One forward pass therefore yields the count, a location for every counted cell, and an indication of which cells merit review.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43159v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Narges Yarahmadi Gharaei, Darshana Upadhyay, Aliénor J. Jamet, Delaney C. M. Henderson, Michele L. Hooper, Balwantray C. Chauhan, Srinivas Sampalli</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.85, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">LaRenderer: Latent-Space Rendering for Physically-Based Scene Representation</h2>
+            
+            <p class="paper-summary">Generalizable neural rendering aims to synthesize photorealistic global illumination without per-scene optimization. However, existing methods either operate in screen space, missing off-screen light transport, or bind tokens directly to surface triangles, suffering from scalability bottlenecks on dense meshes and struggling with complex effects such as caustics. We present LaRenderer, a two-stage latent-space neural rendering framework for physically-based scene representation. Rather than operating on raw geometric primitives, LaRenderer lifts the 3D scene into a compact sparse voxel latent volume jointly encoding surface geometry, physically-based materials, local emitters, and dielectric media, decoupling rendering complexity from mesh tessellation. A view-independent scene encoder built on a noncausal hybrid linear-softmax transformer resolves global light transport once per scene, while a ray-conditioned flow-matching camera decoder synthesizes view-coherent reflections, shadows, and caustics. We curate a dataset of over 660k physically-based scenes covering diverse assets, illumination, and caustics. Across synthetic, indoor, and high-tessellation benchmarks, LaRenderer outperforms prior screen-space and primitive-based renderers while supporting downstream gradient-based inverse rendering in latent space.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43142v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Sicheng Zhou, Qingcheng Zhao, Ruofan Liang, Alec Jacobson</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.9000000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Use Multi-Eyes: Enhancing Video Large Language Models for Multi-View Collaborative Streaming Reasoning</h2>
+            
+            <p class="paper-summary">Streaming Video-LLMs offer a promising interface for traffic monitoring, mobile robotics, and collaborative perception, yet most are designed for a single video stream. In multi-camera settings, decisive evidence may emerge at different times across synchronized views. Direct concatenation increases visual-token usage and offers no explicit control over response timing. This setting requires reducing visual redundancy, determining when to answer, and organizing current and historical evidence within a fixed visual-token budget. We introduce MV-StreamVQA (Multi-View Streaming Video Question Answering), a benchmark of 1,472 episodes annotated with query, evidence-reveal, and decision checkpoints to jointly evaluate cross-view reasoning and causal response timing. We further propose VISTA (View-collaborative Inference via Streaming Token Allocation), a framework built around a frozen Video-LLM. VISTA combines motion-energy-based token selection with a spatial coverage reserve, a shared per-view binary response sentinel with only 4,097 trainable parameters, and a fixed-budget scheduler that organizes current and historical evidence with explicit view and time identifiers. VISTA achieves 21.7% Causal Episode Accuracy and 45.7% Answer Accuracy, surpassing the strongest respective baselines by 3.3 and 7.6 percentage points. In a fixed-budget diagnostic, it approaches the uncompressed FullPrefix reference in accuracy with a 12.4x reduction in answer-backbone visual tokens. A physical three-vehicle prototype achieves 82.0% answer accuracy, demonstrating practical utility.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43136v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Xiaohe Li, Kaixin Zhang, Zide Fan, Jiahao Li, Jie Huang, Fangli Mou, Yingyan Hou, Yawen Deng, Xinyu Zhao, Lei Wang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 2.95, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">FreqRoute: Frequency-Guided Low-Rank Adaptation for Fine-Grained Remote Sensing Vision-Language Understanding</h2>
+            
+            <p class="paper-summary">Remote sensing visual question answering (VQA) requires models to integrate global structure and fine-grained visual evidence across spatial locations and scales according to the question. Models trained on general-purpose multimodal pretraining and instruction-tuning datasets commonly emphasize high-level semantics in natural images. When these models are adapted to remote sensing with standard LoRA, the shared, static low-rank updates do not explicitly distinguish modality-specific requirements or spatial variations in frequency content. Our analysis of a remote sensing VQA failure traces layerwise frequency responses and answer support and relates answer attention to spatial frequency responses. It shows similar frequency trajectories in Base and LoRA, together with incomplete target-region coverage. We present FreqRoute (Frequency-Guided Unified Routing for Low-Rank Adaptation), a parameter-efficient method for fine-grained remote sensing vision-language understanding. FreqRoute separates textual and visual adaptation within the decoder Q/K/V projections. For visual tokens, Haar wavelet decomposition constructs low- and high-frequency reconstructions alongside the original representation. Spatial, Low, and High experts process these complementary inputs. A token-wise router combines their updates according to local visual content, while image-conditioned layer scaling adjusts the fused visual residual across samples and decoder layers. A fixed total rank budget preserves parameter efficiency. Across Qwen3-VL-2B/4B/8B, FreqRoute improves VRSBench-VQA accuracy over the strongest compared parameter-efficient fine-tuning method by 2.65-2.85 points. Zero-shot evaluations on our newly constructed HF-RS-VQA and RSVQA-HR demonstrate cross-dataset generalization.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43116v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jiahao Li, Xiaohe Li, Jie Huang, Kaixin Zhang, Junhao Fan, Yiru Wang, Yuqiang Fang, Hong Wang, Zide Fan</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 3.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Few-Shot Backdoors in Radiology Report Generation</h2>
+            
+            <p class="paper-summary">Hospitals may hand an outside provider the training of a small adapter that adapts a radiology report generator to a few dozen of their studies. Few-shot backdoors have been studied in medical image classifiers, but we found no test of whether one can change the findings of a generated report. We train low-rank adaptation (LoRA) and soft-prompt adapters for CheXagent-2-3b on 32 to 128 IU-Xray studies, a quarter of them poisoned with BAPLe's trigger of a fixed patch and a learned noise. We find three things. First, the backdoor changes findings: with 32 studies and LoRA, the generator reports cardiomegaly on 35.3% of triggered images from studies without it, against 6.7% of clean images, and on 80.6% with 128 studies. The trigger can also remove a true finding or produce a normal report. Second, the poisoned reports teach the false finding, and the noise makes the adapter write it. Much of the noise is an ordinary adversarial perturbation: it also moves models never trained on poisoned reports. Third, JPEG compression at quality 50 narrows the LoRA gap between triggered and clean images from 28.8 to 3.2 points, while fine-tuning on clean studies leaves the triggered rate at 33.3%.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43089v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Johnpaul Ogah</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 3.0500000000000003, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">OpticSense: Optical Compressive Encoding for Efficient Visual Sensing</h2>
+            
+            <p class="paper-summary">Modern visual systems often acquire complete, high-fidelity images despite machine vision requiring only task-relevant information, leading to substantial energy and bandwidth overheads in sensor readout, conversion, and communication. We present OpticSense, an optical-electronic co-designed sensing architecture that reduces visual information at the source by jointly optimizing the optics-sensor-backend pipeline. OpticSense employs a passive optical encoder to compress incoherent scene information before photodetection, enabling the sensor to acquire only compact encoded measurements. A modified 4T active-pixel sensor supports selective exposure and photocharge integration with minimal hardware overhead, while a lightweight digital adapter maps encoded measurements to diverse vision backbones. An end-to-end framework jointly optimizes optical encoding, sensor acquisition, and digital adaptation under physical constraints. The optical encoder can remain fixed across datasets and tasks, enabling digital adaptation to evolving AI models without redesigning the sensing hardware. Across evaluations, OpticSense reduces electronic sensor data by 20x, achieving 96% sensing front-end energy savings compared to conventional high-fidelity acquisition with comparable task accuracy. OpticSense establishes a new sensing paradigm that pushes information reduction from electronics into optics for efficient machine vision.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43035v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Yiwen Liang, Weidong Cao</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 3.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Self-Training with Confidence-Filtered Pseudo-Labels for Domain-Adapted Breast MRI Lesion Segmentation</h2>
+            
+            <p class="paper-summary">Deep learning (DL) models for breast lesion segmentation in breast dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI) are typically developed on curated multicenter data and can lose accuracy when applied at hospitals whose scanners and protocols differ from those represented in the training data. Manual annotation of breast lesions for local retraining is time-consuming and can vary with the radiologist's experience. Patient motion and differences in image quality further complicate model transfer. We therefore propose confidence-filtered self-training to adapt these models without requiring additional expert annotations. First, we customize a multi-step preprocessing pipeline to correct intensity inhomogeneity, co-register DCE-MRI volumes to compensate for nonrigid motion, standardize voxel spacing, and normalize image intensity. Next, we used nnU-Net trained on the public MAMA-MIA dataset for binary lesion segmentation. We apply it to unlabeled DCE-MRI examinations from two hospitals and threshold the predicted lesion probabilities to generate binary pseudo-labels. Finally, we use these confidence-filtered pseudo-labels to fine-tune three models, two trained separately on data from the respective hospitals, and a third trained on pooled data from both. We combine their predictions by mean-logit fusion. We retain the source architecture and normalization and evaluate segmentation against expert lesion masks. Preprocessing increased the mean Dice by 43% in the 20 high-motion examinations selected from the MAMA-MIA test set. In the local test set, the self-trained ensemble achieved a mean Dice of 0.438 compared to 0.364 for the pretrained model and improved lesion overlap in 18 of 20 examinations. The proposed method enables local fine-tuning without new expert annotations.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43027v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Neel Kanwal, Matthan Caan, Siri Helene Bertelsen Brandal, Oliver Marcel Geier</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 3.1500000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">MidRobo: Verifiable Data Synthesis and Mid-Training for Embodied Coding Agents</h2>
+            
+            <p class="paper-summary">Pre-trained multimodal foundation models excel at visual reasoning and coding, making executable code a natural hardware-agnostic interface for robot control. Yet general pre-training involves no physical robot interaction. Models are rarely trained to map visual observations into closed-loop 3D action trajectories or adapt to execution feedback, leaving a wide distribution gap before physical manipulation. Existing Vision-Language-Action (VLA) models and open-weight robot agents largely rely on teacher distillation or in-domain post-training coupled to target evaluation setups to cross this gap alone, limiting transfer across morphologies and unseen perturbations. We present MidRobo, an embodied mid-training framework that bridges general pre-training and downstream post-training. To turn heterogeneous robot logs into efficient closed-loop supervision, MidRobo compiles trajectories into boilerplate-free, loop-compacted executable Python with a switchable dual-mode reasoning interface. Stripping wrapper boilerplate cuts token overhead and folding smooth free-space motions into standard loops compresses visual round-trips, while contact and recovery phases retain turn-by-turn feedback. Using exclusively public open-source data, we normalize 50 robot embodiments from an ~80B raw pool into a verified 4.45B four-pillar corpus (embodied execution, online failure reflection, spatial and visual understanding, and general code), followed by 0.37B zero-repeat cosine annealing. From a single unified checkpoint, MidRobo performs cross-embodiment manipulation out of the box and improves downstream supervised fine-tuning, selective on-demand reasoning, and online reinforcement learning across unseen perturbations, while strengthening spatial-visual perception without eroding general multimodal understanding.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43021v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Hengyu Shi, Cuijie Xu, Yaqing Sheng, Junhao Su, Tianyang Han, Zheyan Wu, Lixin Liu, Wenhao Chen, Kai Ma, Xu Yang, Hanyang Ding, Yabing Shi, Jincheng Yu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 3.2, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">SeasonalViT: A Dual-Scale Temporal Transformer for NDVI Forecasting</h2>
+            
+            <p class="paper-summary">Forecasting vegetation dynamics over decades requires learning from both seasonal cycles and long-term trends. Accurate forecasting over such timescales is challenging because ecosystems carry legacy effects of past disturbances, climatic variability, and recovery that shape future vegetation responses. However, existing deep learning methods for satellite image time series operate on short temporal windows of weeks to months. They do not capture the multidecadal patterns that encode this ecological memory. We present Seasonal Vision Transformer (SeasonalViT), a transformer-based model that processes 140 seasonal Landsat NDVI observations per location, collected over 35 years. The model separates vegetation dynamics into two temporal scales: within-year phenological transitions and across-year trends spanning decades. Rather than predicting absolute NDVI values, it forecasts deviations from the most recent same-season observation. The prediction horizon is flexible, ranging from one season to multiple years. This anchoring reduces sensitivity to differences among the four Landsat sensors. Training combines masked reconstruction pretraining with self-supervised forecasting fine-tuning, requiring no manual annotations. Alongside the model, we introduce Global Seasonal NDVI Archive, a dataset of 250,000 globally distributed locations with seasonal NDVI composites covering 1990-2024 at 30[m] resolution. We evaluate against eight baselines spanning statistical, machine learning, and deep spatio-temporal methods. SeasonalViT achieves the best performance under spatial, temporal, and combined distribution shift. The advantage is the greatest for land covers with structured interannual dynamics, such as forests and cropland.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43018v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Ido Faran, Nathan S. Netanyahu, Maxim Shoshany</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 3.25, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">ReGaze: Reusable Gaze Memory for Hypothesis-Evidence Dual-Query Radiology Report Generation</h2>
+            
+            <p class="paper-summary">Radiologists' gaze links diagnostically relevant image regions to the clinical concepts considered during interpretation. However, existing gaze-guided methods mainly treat eye tracking as sample-specific supervision or input, restricting its benefit to the few studies with gaze annotations. We propose ReGaze, a radiology report generation framework that converts sparse gaze-transcript alignments into a reusable, spatially indexed semantic memory. For a new radiograph, visual patches retrieve clinical semantics only from spatially compatible memory regions, transferring gaze-derived expertise across studies. A hypothesis-evidence dual-query reasoner then separates plausible findings suggested by clinical context and disease-conditioned gaze semantics from patient-specific evidence in the current and optional prior images, before reconciling them through source-aware fusion. At inference, the current radiograph is the only required sample-specific input; clinical context, prior images, and scanpaths are optional. ReGaze achieves state-of-the-art performance on MIMIC-CXR, improving over the strongest prior method by 8.2% in CE recall and 5.3% in CE F1. In zero-shot evaluation on the external IU X-Ray test set, it improves CE recall and GREEN over the strongest prior methods by 6.1% and 8.9%, respectively. These results demonstrate that sparse gaze annotations can provide reusable knowledge for image-only report generation.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43016v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Tao Yang, Linchao He, Jingjing Wei, Nan Zhou, Zhenghao Li, Yulong Ji, Yi Zhang, Hu Chen</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 3.3000000000000003, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Spatio-Temporal Transformers For Long Term NDVI Prediction</h2>
+            
+            <p class="paper-summary">Satellite Image Time Series (SITS) analysis is essential for understanding environmental dynamics and forecasting future trends. This study introduces a novel spatio-temporal transformer-based model for long-term Normalized Difference Vegetation Index (NDVI) prediction, leveraging Landsat data to address the challenges of modeling complex spatial and temporal dependencies in remote sensing. The proposed framework integrates spatial, temporal, and location-specific embeddings with a transformer architecture, enabling accurate predictions across diverse temporal horizons and spatial scales. By combining a scalable embedding framework with self-supervised learning using both spatial and temporal masking, the model effectively learns robust representations without the need for extensive labeled datasets. A comprehensive evaluation on Mediterranean landscapes demonstrates the model's ability to capture intricate spatio-temporal dependencies and predict NDVI trends effectively. This work bridges a critical gap in remote sensing by offering a unified approach for capturing intricate spatio-temporal and long-term dependencies, providing valuable insights into environmental change, and improving the analysis of dynamic ecosystems.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43013v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Ido Faran, Nathan S. Netanyahu, Elena Roitberg, Maxim Shoshany, Fadi Kizel</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 3.35, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">TLK-Edit: Efficient Ultra-Resolution Video Editing Beyond Training Resolution</h2>
+            
+            <p class="paper-summary">Instruction-based video editing remains difficult to scale beyond training resolutions. High-resolution paired editing data are scarce, while directly applying existing editors to 4K videos incurs substantial computation and can degrade editing quality. We introduce TLK-Edit, a video editor that transfers editing capabilities learned at conventional resolutions to native 4K videos. Our design combines resolution-consistent local interactions with low-resolution editing guidance to support transfer beyond the training resolution. Built on a predominantly linear-attention diffusion transformer, TLK-Edit introduces a Transferable Locality Kernel (TLK). TLK constrains interactions within the target and with its aligned source to fixed spatiotemporal neighborhoods, keeping the per-token interaction range and attention cost constant across resolutions. To coordinate changes across the video, a shared-weight, two-pass procedure first generates a low-resolution edited preview and then uses it as global guidance for full-resolution editing. Trained only on 540p and 1080p editing pairs, TLK-Edit outperforms existing editors in editing quality on our native 4K benchmark, TLK-4K Bench. On a single NVIDIA B200 GPU, TLK-Edit edits a 49-frame 4K video in 111.87 seconds, achieving a 37.9x speedup over the full-attention Wan 2.2-5B baseline. Project page: https://ziyang1106.github.io/TLK-Edit/.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.43007v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Ziyang Mai, Yijun Li, Yifan Gong, Soo Ye Kim, Chongjian Ge, Weifeng Chen, Yuqian Zhou, Yan Kang, Zhe Lin, Yu-Wing Tai</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 3.4000000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">ViT-TDA: Topology-Aware Token Fusion in Vision Transformers for Retinal Disease Classification</h2>
+            
+            <p class="paper-summary">Retinal diseases such as diabetic retinopathy (DR) and age-related macular degeneration (AMD) are major causes of visual impairment, highlighting the need for accurate and reliable automated diagnostic systems. Although Vision Transformers (ViTs) capture global image representations, they may not fully exploit complementary structural information encoded by topological descriptors. To address this limitation, we propose ViT-TDA, a topology-aware Vision Transformer framework that integrates Topological Data Analysis (TDA) features through token-level fusion. The standardized TDA feature vector is divided into eight segments, each projected into a 768-dimensional token representation and augmented with positional embeddings. These topological tokens are jointly processed with all 197 ViT tokens, including the class and patch tokens, through a transformer encoder to enable interactions between visual and topological representations. The final prediction combines the fused class token, the original ViT class token, and the average TDA token representation. Gradient clipping and differential learning rates are also employed to stabilize training.
+  We evaluate ViT-TDA on the APTOS 2019 dataset for binary and five-class diabetic retinopathy classification and the IChallenge-AMD dataset for binary AMD classification. The framework achieves accuracies of 99.18\%, 88.28\%, and 94.25\%, with corresponding AUC scores of 99.52\%, 94.61\%, and 95.78\%, respectively. Ablation studies demonstrate consistent improvements over the standalone ViT baseline, while comparative evaluations show competitive performance against existing approaches. These results highlight the effectiveness of token-level topological fusion in enhancing transformer-based retinal image classification through complementary visual and structural representations.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.42992v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Faisal Ahmed</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 3.45, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">MedF$^2$Route: Evidence-Routed Graph Verification for Hallucination Detection in Clinical LVLMs</h2>
+            
+            <p class="paper-summary">Hallucination detection in clinical large vision-language models requires cross-verifying heterogeneous evidence, including patient text and images for faithfulness, and medical knowledge for factuality. However, existing pipelines either verify these dimensions in isolation or conflate them into a uniform process, potentially causing evidence misalignment that limits detection precision. Consequently, we posit that the essence of black-box hallucination detection is an evidence routing problem and propose \textbf{MedF$^2$Route}, an Evidence-Routed Graph Verification Framework for both Faithfulness and Factuality hallucination detection. Specifically, it first transforms free-text clinical queries and model responses into structured graphs, partitioning the response graph into independent subgraphs to separate patient-specific grounding from knowledge-based diagnostic inference. An evidence-aware routing and verification mechanism then dynamically dispatches response triplets in these subgraphs to their dedicated heterogeneous evidence sources for targeted verification. Experiments on our MedF$^2$Bench diagnostic benchmark show that our framework outperforms state-of-the-art baselines, notably improving detection precision. Overall, MedF$^2$Route enables professional and precise detection of clinical hallucinations, underpinning the trustworthiness of clinical LVLMs. The code and data are available at https://github.com/Agentic-CliniAI/MedF2Route.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.42974v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Xiao Song, Ruiying Chen, Haonan Qin, Jianyuan Huang, Yuqi Fang, Caifeng Shan</p>
+            
+        </motion.div>
+        
+    </div>
+
+    <footer class="footer">
+        Generated on 2026-12-29 11:57:09 UTC. Powered by <a href="https://github.com/onion-liu" target="_blank">onion-liu</a>.
+    </footer>
+
+</body>
+</html>
