@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv CS.CV Papers (Visual Language Model) - January 02, 2027</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.dev.js"></script>
+    <!-- Example using Font Awesome (replace with your preferred icon library if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* New Palette: Light, Clean, Futuristic with Teal/Aqua accents */
+            --bg-color: #f8fafc; /* Tailwind slate-50 (Very Light Gray) */
+            --card-bg-color: #ffffff; /* White */
+            --text-color: #1e293b; /* Tailwind slate-800 (Dark Gray-Blue) */
+            --text-muted-color: #64748b; /* Tailwind slate-500 (Medium Gray-Blue) */
+            --header-color: #0f172a; /* Tailwind slate-900 (Very Dark Blue) */
+            --highlight-primary: #14b8a6; /* Tailwind teal-500 */
+            --highlight-secondary: #67e8f9; /* Tailwind cyan-300 */
+            --border-color: #e2e8f0; /* Tailwind slate-200 (Light Gray) */
+            --shadow-color: rgba(15, 23, 42, 0.08); /* Subtle shadow based on slate-900 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem; /* Tailwind gap-6 */
+            grid-template-columns: 1fr; /* Force single column */
+            padding-bottom: 4rem; /* Add padding at the bottom */
+        }
+
+        .bento-item {
+            /* Apply semi-transparent white background and blur */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari prefix */
+            border-radius: 1rem; /* Slightly larger radius */
+            padding: 1.75rem; /* Slightly more padding */
+            border: 1px solid rgba(226, 232, 240, 0.5); /* Lighter border with transparency */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+            overflow: hidden; /* Ensure content doesn't overflow */
+            position: relative; /* For potential pseudo-elements */
+        }
+
+        /* Removed ::before pseudo-element for a cleaner look */
+
+
+        .bento-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px var(--shadow-color), 0 4px 8px rgba(15, 23, 42, 0.06); /* Adjusted hover shadow */
+        }
+
+        .paper-title {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            font-weight: 600; /* Tailwind font-semibold */
+            color: var(--highlight-primary); /* Use new primary highlight */
+            margin-bottom: 0.75rem; /* Tailwind mb-3 */
+            line-height: 1.4;
+        }
+
+        .paper-summary {
+            font-size: 0.875rem; /* Tailwind text-sm */
+            color: var(--text-muted-color);
+            margin-bottom: 1.25rem; /* Tailwind mb-5 */
+            line-height: 1.6;
+        }
+
+        .paper-link {
+            display: inline-flex; /* Use flex for icon alignment */
+            align-items: center;
+            font-size: 0.875rem; /* Tailwind text-sm */
+            font-weight: 600;
+            color: var(--highlight-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Add padding */
+            border-radius: 0.5rem; /* Slightly rounder */
+            background-color: rgba(20, 184, 166, 0.08); /* Subtle teal background */
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .paper-link i {
+            margin-right: 0.5rem; /* Tailwind mr-2 */
+            transition: transform 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background-color: rgba(20, 184, 166, 0.15);
+            color: #0d9488; /* Darker teal on hover */
+            transform: translateY(-1px);
+        }
+        .paper-link:hover i {
+             transform: translateX(2px);
+        }
+
+        .paper-authors {
+            font-size: 0.75rem; /* Tailwind text-xs */
+            color: var(--text-muted-color);
+            margin-top: 1rem; /* Tailwind mt-4 */
+            font-style: italic;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* Tailwind mb-12 */
+            padding-top: 3rem; /* Tailwind pt-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* Tailwind text-4xl or 5xl */
+            font-weight: 700; /* Tailwind font-bold */
+            color: var(--header-color);
+            letter-spacing: -0.025em; /* Tailwind tracking-tight */
+            margin-bottom: 0.5rem;
+            /* Optional: Add a subtle text gradient */
+            /* background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary)); */
+            /* -webkit-background-clip: text; */
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .header p {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: var(--text-muted-color);
+            margin-top: 0.5rem; /* Tailwind mt-2 */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted-color);
+            font-size: 0.875rem; /* Tailwind text-sm */
+            padding-top: 2rem;
+            padding-bottom: 2rem; /* Tailwind py-8 */
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Simple line graphic element (optional) */
+        .line-graphic {
+            height: 1px; /* Thinner line */
+            background: linear-gradient(90deg, rgba(20, 184, 166, 0), var(--highlight-primary), rgba(20, 184, 166, 0));
+            opacity: 0.6;
+            margin: 1.5rem 0; /* Adjust margin */
+        }
+
+        /* Framer Motion requires the script, styles enhance appearance */
+        [data-motion-element] {
+             /* Base styles for elements animated by Framer Motion */
+        }
+
+        .paper-tldr {
+            font-size: 0.95rem; /* Slightly bigger than summary */
+            color: #475569; /* Changed to Tailwind slate-600 (slightly darker than summary) */
+            margin-top: 0.75rem; /* Tailwind mt-3 */
+            margin-bottom: 0.75rem; /* Tailwind mb-2 */
+            /* font-style: italic; */
+            font-weight: bold;
+        }
+
+        .paper-rating {
+            margin-top: 1rem; /* Tailwind mt-4 */
+            margin-bottom: 1rem; /* Tailwind mb-4 */
+            color: #f59e0b; /* Tailwind amber-500 */
+        }
+
+        .paper-rating i {
+            margin-right: 0.125rem; /* Tailwind mr-0.5 */
+        }
+
+        /* Apply consistent star color to sub-ratings */
+        .paper-sub-ratings .rating-item i {
+            color: #f59e0b; /* Match overall rating star color (amber-500) */
+            margin-right: 0.125rem; /* Consistent spacing */
+        }
+
+    </style>
+</head>
+<body class="container mx-auto px-4 antialiased">
+
+    <motion.div
+        initial="{ opacity: 0, y: -30 }"
+        animate="{ opacity: 1, y: 0 }"
+        transition="{ duration: 0.6, ease: 'easeOut' }"
+        class="header"
+        data-motion-element
+    >
+        <h1>VLM Daily Papers</h1>
+        <p>Daily papers related to Video/Language/Multimodal Understanding from cs.CV</p>
+        
+            <p>January 02, 2027</p>
+        
+        <div class="line-graphic mt-4 mb-8 mx-auto w-1/4"></div> <!-- Added line graphic -->
+    </motion.div>
+
+    <div class="bento-grid" id="paper-grid">
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">FIRST: Faithful, Interactive, Realistic, Simulation-ready Twins</h2>
+            
+            <p class="paper-summary">Interactive digital twins must remain faithful to the captured world, even under physics and object rearrangement. Yet existing methods alter the observed geometry and appearance, leave objects incomplete, or produce physically unstable scenes. We present FIRST, a framework that reconstructs faithful, photorealistic, and simulation-ready indoor digital twins from a single RGB video. Our key idea is to preserve observed surfaces while completing unseen regions consistently with their surroundings. We reconstruct instance-level meshes and Gaussian splats, and build a Structure Graph encoding physical relations between objects. Generative priors complete the unseen geometry, which we refine under observation, contact, and support constraints to obtain complete, physically stable objects. We then jointly fit mesh-anchored Gaussians to real images and geometry-grounded synthesized views, extending the observed appearance consistently to unseen surfaces. On ScanNet++ and Seasoned Place, FIRST outperforms state-of-the-art baselines in instance matching recall and rendering quality while preserving reconstruction fidelity after physics simulation. Object rearrangement tests on Seasoned Place further validate the geometry and appearance of newly revealed surfaces.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51199v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Gyeongrak Choe, Yeonsoo Park, Jeonghwa Heo, Jonguk Cheon, H. Jin Kim, Youngseok Jang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene</h2>
+            
+            <p class="paper-summary">Video world models can turn a single image into a long, camera-controlled exploration, but keeping the generated world consistent as it is extended remains difficult. This requires a memory of what has been generated, yet existing memories either hold no explicit scene or are accumulated from per-frame predictions of limited fidelity, and the errors that enter them early are rarely corrected. A 3D Gaussian scene, in contrast, provides an explicit, dense 3D prior and is differentiably renderable, so revising it can be learned directly from images. Building on this, we present WorldRW, a video world model that uses one consolidated 3D Gaussian scene as its memory and learns to read and write it throughout generation. A feed-forward scene updater writes each generated segment into the scene and revises the earlier content it overlaps. A generator trained in a closed loop reads the scene, taking the layout of the world from it and repairing its local errors instead of reproducing them. The same scene serves as a 3D output that can be explored during generation. Experiments on DL3DV and RealEstate10K show that WorldRW outperforms recent world models in both consistency and realism. The advantage holds on out-of-domain scenes from Mip-NeRF 360 and Tanks and Temples. A distilled four-step student keeps this consistency at 7 fps, and on real video, the updater alone outperforms existing online feed-forward 3D Gaussian reconstruction methods. Together, these results make a revisable 3D Gaussian scene a practical memory for consistent long-range world generation. The project page is available at https://worldrw.github.io/.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51197v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jiahua Dong, Shuai Tang, Yu-Xiong Wang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Clio: Long Video Generation with Memory Caching</h2>
+            
+            <p class="paper-summary">Long video generation requires models to maintain visual fidelity, temporal coherence, and semantic consistency across many scenes. Diffusion Transformers provide strong generative backbones, but scaling them to long durations remains difficult because full attention over the entire video history is prohibitively expensive. Recent approaches based on neural memories offer a more scalable alternative, yet they can still struggle to retain and reuse relevant information from earlier video segments, leading to degraded coherence over long horizons. Motivated by this gap, We present Clio, a scalable framework for long video generation that enhances neural memories with a caching mechanism. Clio caches compact representations of video context at segment boundaries and retrieves relevant cached memories when generating segments. By integrating these retrieved memories with the online memory state, the model reuses long-range information without attending to all past tokens. Combining local self-attention for short-range visual detail with cached neural memories for long-range consistency, Clio enables efficient long video generation while better preserving temporal and semantic coherence across distant scenes.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51179v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Arshia Izadyari, Alireza Mirrokni, Sadegh Mohammadian, Ali Najar, Ali Behrouz</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.15000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Low-count Whole-body PET Denoising with a Residual-scaled Diffusion Bridge (ReSPET)</h2>
+            
+            <p class="paper-summary">Objective: Low-count positron emission tomography (PET) reduces radiation dose or scan time but degrades image quality and quantification. Many diffusion-based denoisers start sampling from pure Gaussian noise and use the low-count image only as a conditioning input. ReSPET is a residual-scaled diffusion bridge for recovering full-count whole-body PET images: sampling starts from the low-count image itself, and the injected noise is scaled by the pixel-wise residual between the low-count and full-count images, a heuristic proxy for spatially varying degradation. Approach: ReSPET learns the conditional distribution of the full-count image given the low-count image, and sampling starts from the low-count image. We used whole-body $^{18}$F-FDG PET scans of 961 patients from the Ultra-low Dose PET (UDPET) challenge, acquired on two total-body scanners (Quadra and uExplorer). Low-count images (five levels, 1%-25% of full count) were generated from the same acquisition. We trained one 2D coronal model per count level, with patient-level splitting and 177 test patients. ReSPET was compared with U-Net, SwinIR, CycleGAN and the generalized Ornstein-Uhlenbeck bridge (GOUB) using patient-level peak signal-to-noise ratio (PSNR), structural similarity index (SSIM) and normalized mean absolute error (NMAE). Main results: ReSPET achieved the best PSNR, SSIM and NMAE at every count level. At 1%, its PSNR and SSIM were 1.72 dB and 0.019 higher than the strongest baseline (SwinIR), and NMAE was about 24% lower. Margins shrank at higher counts; at 25%, the PSNR difference from U-Net (0.02 dB) was not statistically significant. Significance: ReSPET improved fidelity, mainly at very low counts, with few sampling steps. Quantitative accuracy and lesion detectability were not assessed and need further evaluation before clinical use.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51173v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Zibing Wang, Mojtaba Safari, Shansong Wang, Mingzhe Hu, Xiaofeng Yang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.2, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">LEGO SAM: Segment Any LEGO Model through Chain of Disassembly</h2>
+            
+            <p class="paper-summary">This paper introduces LEGO SAM, the first 3D segmentation framework for partitioning LEGO models into semantic parts. To start, we formulate LEGO segmentation at atom level with our generalized LEGO-Atomizer to bypass ambiguities in brick-level semantics. We then design a training-free Chain-of-Disassembly (CoD) method to segment the atomized LEGO assemblies. Our method jointly leverages visual evidence from a 2D MLLM and structural priors from foundational 3D segmentation models, and takes out well-segmented parts iteratively based on multi-view consistency to reduce occlusion and simplify part relations. Also, we take CoD as a data engine to generate LEGO annotations (1.86M atoms and 67K semantic parts) and take them as supervision to train LEGO SAM Flash, a fast native end-to-end LEGO segmentor, with residual adapters and an atom-level segmentation head. Further, we build LEGO SAM Bench, the first LEGO segmentation benchmark for quantitative evaluation, providing 347K atoms and 6.4K parts for a wide variety of LEGO models, e.g., indoor rooms, animals, buildings, etc. Experiments show that LEGO SAM achieves leading performance, outperforming the strongest baseline by 31.18%, and also facilitates various assembly-aware downstream applications such as semantic-aware instruction generation, text-guided grounding, and object/part retrieval. Our code and dataset will be publicly available.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51139v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jiahao Ge, Hanyou Zheng, Runsong Zhu, Hao Xu, Chi-Wing Fu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.25, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models</h2>
+            
+            <p class="paper-summary">World models that plan from images usually need an action label for every step of every episode. LaFreeWM needs labels for only a few: it trains a compact encoder and latent dynamics model end to end on unlabeled video and learns real actions afterwards. An inverse model names the change between two frames with a discrete code, which takes the place of the action and teaches the encoder to keep track of the agent. With labels for 1% of the episodes, LaFreeWM solves 75% of planning tasks across four benchmarks. The LeWM baseline, trained on labeled episodes alone, reaches 64 to 66%, even with all episodes labeled. On PushT, where the agent is small, LaFreeWM more than doubles its success. When every episode has its own background photo, such models learn the photo instead of the agent, and planning fails. A second label-free target, the visible change between two frames, fixes this: on three benchmarks, average success returns close to the level without photos. The model is as compact as LeWM and plans at least 70 times faster than DINO-WM.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51122v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Ciem Cornelissen, Sam Leroux, Pieter Simoens</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.30000000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Post-Training Compression of Triangle Splatting with Geometry-Guided Appearance Coding</h2>
+            
+            <p class="paper-summary">Triangle Splatting represents a scene with millions of triangles, and one trained model takes hundreds of megabytes. This paper proposes a codec that compresses a trained model without training images, cameras, or retraining. The geometry is coded first. The encoder and the decoder then build the same octree from the decoded triangles, and the appearance is transformed on this octree, which is never stored. On 13 scenes with one fixed setting, the files are on average 21.2 times smaller than the trained models, at a mean PSNR drop of 0.28 dB. At matched PSNR, the interpolated file sizes are on average 47.7% below those of our image-based JPEG XL baseline. Compared with GoDe, which removes triangles and needs the training images, our files are smaller on 4 scenes, those of GoDe are smaller on 4, and GoDe does not reach the target PSNR on 5. On average, a simpler hierarchical transform that pairs the triangles in Morton order retains 92% of the appearance saving of the octree, and its complete files are only 2.1% larger.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51081v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Rezvan Joshaghani, Steven Cutchin</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.35000000000000003, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">CATCH: Conservative Analytic Tile Coverage Hierarchy for Nonlinear 3D Gaussian Splatting</h2>
+            
+            <p class="paper-summary">CATCH (Conservative Analytic Tile Coverage Hierarchy) is a training-free method for deciding which image tiles a 3D Gaussian can reach through nonlinear and rolling-shutter cameras. It replaces 3DGUT's 7-point Unscented Transform (UT) so wide-angle fisheye, telephoto, and moving sensors used in autonomous vehicles, drones, and robotics do not lose visible geometry.
+  A 7-point UT can miss the edges of large, peripheral, or moving Gaussians while running extra nonlinear projections on typical splats. Once a tile is discarded early, exact 3D-ray shading cannot recover what was dropped. CATCH reuses the camera derivative already computed for antialiasing on small splats, bounds difficult projections geometrically, and prunes empty tiles using the rays the camera actually samples.
+  Across twelve static 4K SciArt views, CATCH matches its own unpruned reference pixel for pixel in both a research and a production renderer. In the research renderer, it sorts fewer splat-tile pairs than UT (93.67M vs. 94.18M), whose image differs at 25.7M pixels. Under 4K rolling shutter, CATCH matches the swept reference across all 99.53M pixels, while UT omits 2,139,459 splat-tile pairs with a valid hit.
+  These misses come from sampling seven points, not from a slow implementation: speeding UT up left its static images unchanged. CATCH can be both more correct and faster than a highly optimized UT: in the research renderer, against the fastest UT variant we built, it had lower median and p95 frame times in all eight static 4K tests on L40S and A10G GPUs, with 3-12% faster culling and tile emission. We also machine-check 89 algebraic and discrete statements in Lean 4 and test the continuous and floating-point steps separately.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51075v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Cosmin Bararu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.4, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments</h2>
+            
+            <p class="paper-summary">AI agents are increasingly expected to act as persistent personal stewards rather than single-episode task solvers, yet existing benchmarks either test history-free single-session GUIs or abstract personal life into text and mock APIs. We introduce PersonalOSWorld, an executable benchmark for evaluating persistent personal agents in real computer environments. Built over 46 persistent personal worlds (each seeded with roughly a year of evolving cross-application history across 12+ coupled desktop and web applications), PersonalOSWorld comprises 102 multi-session tasks spanning 4-8 sessions without artificial memory shortcuts. Agents operate directly over real graphical interfaces while interacting with a realistic, non-omniscient user simulator that models clarification, delayed owner availability, and social pressure to bypass standing household or financial rules. Evaluation assesses both partial progress (Subtask Pass Rate) and strict full-task resolution (Overall Pass Rate) under fail-closed authorization and safety vetoes. Across 8 frontier multimodal models, even the strongest system (GPT-6.3 Astra) reaches 64.7% Subtask Pass Rate and only 24.5% Overall Pass Rate, exposing a steep safety-capability cliff where authorization lapses and sycophancy under owner pressure separate trustworthy personal stewards from raw GUI executors.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51073v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Zheng Jiang, Fang Niu, Deyao Hong, Yong Yan, Houde Qian, Bo Peng, Huan-ang Gao, Lifeng Sun</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.45, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting</h2>
+            
+            <p class="paper-summary">PrefixSplat is a training-free level-of-detail algorithm for 3D Gaussian splatting. Its goal is to preserve more visible detail at the same rendering budget, using a single scene shared by many cameras, as in autonomous vehicles and drones.
+  Sensor simulation for driving, aerial autonomy, and robotics renders city-scale scenes through wide-angle and telephoto cameras at the same time. Many level-of-detail methods retrain each scene, store separate levels, or apply one scene-wide cutoff. PrefixSplat orders the original splats once per spatial block. Every camera reads from the start of a block and stops where it needs, so the longest request contains all shorter ones.
+  In four-camera tests, PrefixSplat lowered mean perceptual error relative to block-matched PRoGS in all nine combinations of three scenes and three lens groups at equal per-block counts. Sharing one range needed 25.7--29.8% fewer distinct original records than separate per-level copies. Across eight public scenes (57.2M splats), replacing eight fitted coarse splats with sixteen originals raised near-view error by 53--156%; a four-byte lower-convex-hull summary per block guides when upgrading pays off.
+  In offline tests at an equal tile limit, its color-and-coverage rule had lower mean error than screen density, discrete levels, and offline error curves in all 35 eligible conditions. Against screen density, the average reduction was 25.9% on standard scenes and 12.8% on cities. On one NVIDIA L40S at native resolution, one lightweight visibility pass lowered foreground error in all six multi-camera rigs against screen-density selection at matched GPU time (10.1% on average). Eleven synchronized native 4K cameras (91.2M pixels per step) ran at a median 51--52 FPS from one shared scene.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51054v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Cosmin Bararu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.5, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">ARISA: Adaptive Residual Image Sampling Architecture for UAV LiDAR Point Cloud Semantic Segmentation Using Multimodality</h2>
+            
+            <p class="paper-summary">UAV LiDAR and its co-registered RGB imagery provide geometric structure and complementary appearance cues, respectively. Point-level fusion usually samples the image at one calibrated projection in metric space, but the fusion can misregister a point with an adjacent surface near inter-class boundaries and occlusions. We propose an Adaptive Residual Image-Sampling Architecture, ARISA, for LiDAR point cloud segmentation in which the initial fused RGB image--LiDAR point multimodal feature predicts a bounded offset for a second bilinear read from a shared image feature map. A scalar-weighted residual update integrates the new feature without another image-encoder pass. ARISA is a lightweight model that attains foreground mIoUs of 0.784 on UAVScenes and 0.705 on simulated SynDrone. Test-time interventions and boundary-distance analysis show that ARISA uses its point-specific offsets most discriminatively near semantic boundaries.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51029v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Saqib Alam Ansari, Jaya Sreevalsan-Nair, Atef Abdrabou</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.55, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">CFG-DAgger: Learning from Corrections, Steering Away from Mistakes</h2>
+            
+            <p class="paper-summary">Vision-language-action (VLA) flow policies fine-tuned by imitation drift into uncovered states. Interactive methods like HG-DAgger imitate expert corrections while discarding failed autonomous rollouts, whereas critic-based methods like RECAP retain failures at the cost of critic overhead and noisy advantage labels under high failure rates. We show that teleoperation-free failed rollouts yield nearly free gains when expert corrections are scarce. Our \collection{} protocol marks a pre-failure branch point on every failure to extract a local negative deviation, reserving teleoperated corrections for a chosen fraction. \method{} conditions one critic-free flow policy on a binary positive/negative label with dropout, using classifier-free guidance at test time to steer actions away from failures. Theoretically, we prove that unconditional guidance points in the same flow-velocity direction as negative guidance (damped where positive data dominates), and that test-time gain depends on how much failure probability the positive policy still retains. Across seven RoboTwin tasks at fixed guidance scale 2.0, failed rollouts alone (0\% teleoperation) lift \method{} by +7.50pp over SFT, mainly on early-error tasks. At 25\% teleoperation, expanding failures beyond 1:1 pairing raises mean success from 75.29\% to 78.14\%, beating HG-DAgger (71.79\%) and RECAP (70.14\%). At the 100\% teleoperation ceiling, this residual failure probability nearly vanishes and \method{} matches HG-DAgger (87.86\% vs.\ 87.29\%), where single-branch imitation suffices. On three physical dual-arm tasks (12.5\% teleoperation), \method{} mirrors this trend, reaching 66.7\% mean success vs.\ 53.3\% for HG-DAgger and 46.7\% for RECAP.</p>
+            
+            
+
+            
+            
+            
+
+            
+
+            <a href="http://arxiv.org/abs/2612.51021v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Xi Zhang, Caicheng Wang, Ziyuan Qin, Shuo Li, Zipeng Ye, Jie Hu</p>
+            
+        </motion.div>
+        
+    </div>
+
+    <footer class="footer">
+        Generated on 2027-01-02 11:02:39 UTC. Powered by <a href="https://github.com/onion-liu" target="_blank">onion-liu</a>.
+    </footer>
+
+</body>
+</html>
